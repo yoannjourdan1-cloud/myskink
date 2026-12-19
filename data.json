@@ -154,7 +154,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://cosmeticscourt.com/wp-content/uploads/2025/11/Madagascar-Cleansing-Oil-10-768x768.webp"
+   "imageUrl": "https://cosmeticscourt.com/wp-content/uploads/2025/11/Madagascar-Cleansing-Oil-10-768x768.webp",
+   "explanation": {
+    "whySelected": "C'est ton démaquillant du soir, et il est là pour une raison précise : retirer complètement ton SPF Beauty of Joseon et le sébum accumulé sur le nez, sans frotter une peau déjà réactive. Là où beaucoup d'huiles laissent un film gras qui te donnerait envie de sur-nettoyer ensuite, celle-ci est pensée légère et s'émulsionne bien, donc le deuxième nettoyage au Heimish peut rester doux et court. Pour ta zone T séborrhéique, dissoudre le sébum à l'huile vaut mieux que décaper : on enlève ce qui bouche sans agresser les joues qui tirent.",
+    "highlight": "La centella de Madagascar : apaisante, elle fait de ce nettoyage un geste calmant plutôt qu'un simple démaquillage, ce qui compte les soirs de rétinal.",
+    "routineFit": "Mariage parfait en première étape du soir, avant le Heimish puis l'essence AESTURA : SPF dissous, peau calme, barrière prête à recevoir le rétinal les soirs concernés.",
+    "reserves": [
+     "Ne remplace pas le nettoyage aqueux : seul, il peut laisser des résidus sur le nez.",
+     "Sur peau très réactive un soir de rasage, masse très doucement, sans insister sur les plaques rouges."
+    ]
+   }
   },
   {
    "id": "prod-heimish",
@@ -225,7 +234,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://static.beautytocare.com/cdn-cgi/image/f=auto/media/catalog/product/h/e/heimish-all-clean-green-foam-150g.jpg"
+   "imageUrl": "https://static.beautytocare.com/cdn-cgi/image/f=auto/media/catalog/product/h/e/heimish-all-clean-green-foam-150g.jpg",
+   "explanation": {
+    "whySelected": "C'est le nettoyant de référence de ta routine, matin et soir, choisi pour son pH 5.5 proche de celui de la peau. Pour toi, l'enjeu n'est pas de nettoyer fort mais de nettoyer juste : enlever le sébum du nez et les résidus du soir sans réveiller les tiraillements que tu ressens au réveil ni les rougeurs des joues après la tondeuse. Beaucoup de mousses nettoyantes laissent cette sensation de peau qui crisse, signe d'une barrière agressée ; celle-ci vise l'inverse, une peau propre mais souple, prête pour l'hydratation.",
+    "highlight": "Le pH 5.5 : c'est le détail qui change tout pour une peau mixte à sèche et réactive, car un nettoyant trop alcalin fragilise la barrière à chaque usage.",
+    "routineFit": "Il prépare idéalement la suite : essence AESTURA le matin comme le soir, et les soirs de rétinal, une barrière non agressée tolère beaucoup mieux l'actif.",
+    "reserves": [
+     "Le matin, si ta peau tire beaucoup, un simple rinçage à l'eau peut suffire certains jours.",
+     "Ne cherche pas à faire mousser longtemps sur le nez : 30 à 60 secondes suffisent."
+    ]
+   }
   },
   {
    "id": "prod-cosrx-peptide",
@@ -296,7 +314,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://gdn.pixelbin.io/v2/plain-cake-860195/netmed/wrkr/products/assets/item/free/original/GJq7GmB2wn-cosrx_the_6_peptide_skin_booster_serum_150_ml_846029_0_1.jpg"
+   "imageUrl": "https://gdn.pixelbin.io/v2/plain-cake-860195/netmed/wrkr/products/assets/item/free/original/GJq7GmB2wn-cosrx_the_6_peptide_skin_booster_serum_150_ml_846029_0_1.jpg",
+   "explanation": {
+    "whySelected": "Ce booster est dans ta routine comme couche de fond hydratante et lissante, pas comme actif vedette. Son intérêt pour toi : il apporte peptides et hydratation légère sans parfum agressif ni risque de conflit, matin et soir, sous l'essence AESTURA. Pour des ridules surtout de déshydratation comme les tiennes, cette régularité compte plus qu'un actif fort occasionnel. En revanche, je suis honnête : sa note est freinée parce que les dosages des peptides ne sont pas publiés, donc impossible de vérifier qu'il fait beaucoup plus qu'hydrater.",
+    "highlight": "Le complexe de 6 peptides : intéressant sur le papier pour fermeté et grain de peau, mais sans concentrations publiées, l'effet reste à confirmer sur ta peau.",
+    "routineFit": "Aucun conflit connu avec ton rétinal, ta niacinamide ou ton SPF : c'est un produit d'empilement facile, qui ne t'oblige à rien réorganiser.",
+    "reserves": [
+     "Dosages des peptides non publiés : malus de fiabilité assumé dans la note.",
+     "Si tu devais simplifier ta routine, ce serait un des premiers candidats à sortir, l'AESTURA couvrant déjà l'hydratation."
+    ]
+   }
   },
   {
    "id": "prod-aestura",
@@ -367,7 +394,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://cdn11.bigcommerce.com/s-hwo2s3k4l6/images/stencil/640w/products/417/1807/Aestura_ATOBARRIER_365_Hydro_Essence_200_mL_KBeauty_Australia_-_aesthetic_photo_2__02076.1700507155.jpg?c=2"
+   "imageUrl": "https://cdn11.bigcommerce.com/s-hwo2s3k4l6/images/stencil/640w/products/417/1807/Aestura_ATOBARRIER_365_Hydro_Essence_200_mL_KBeauty_Australia_-_aesthetic_photo_2__02076.1700507155.jpg?c=2",
+   "explanation": {
+    "whySelected": "C'est une des pièces maîtresses de ta routine, et sa note le reflète. Ton problème central, c'est une barrière qui tire le matin et des joues réactives : cette essence recharge l'hydratation avec des céramides, tes composants chouchous, dans une texture qui ne graisse pas la zone T. Elle fait le pont entre nettoyage et soins actifs, matin et soir. Par rapport à un simple toner hydratant, elle apporte ce côté réparation de barrière qui te permet de tolérer le rétinal et, à terme, l'acide azélaïque sans picotements.",
+    "highlight": "Les céramides : ils comblent les lipides manquants de ta barrière, exactement ce qui manque quand les joues tirent au réveil.",
+    "routineFit": "Mariage parfait avec le Celimax Retinal Shot : appliquée avant, elle amortit l'actif ; avec la crème SoonJung ensuite, tu as le duo hydratation + scellage complet.",
+    "reserves": [
+     "Texture essence : elle ne remplace pas une crème les soirs où ta peau tire fort.",
+     "Dosages précis des céramides non publiés, d'où une fiabilité pas maximale."
+    ]
+   }
   },
   {
    "id": "prod-to-niacinamide",
@@ -444,7 +480,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://app.empressbd.com/storage/wordpress/products/the-ordinary-niacinamide-10-zinc-1-0-1000.webp"
+   "imageUrl": "https://app.empressbd.com/storage/wordpress/products/the-ordinary-niacinamide-10-zinc-1-0-1000.webp",
+   "explanation": {
+    "whySelected": "Ce sérum est là pour ton nez : sébum, pores dilatés en apparence et microkystes. La niacinamide à 10 % avec zinc 1 % est une formule connue et peu chère, et le zinc aide sur l'aspect gras de la zone T. Mais je te le dis franchement, c'est un des produits les plus discutés de ta routine : 10 % de niacinamide, c'est beaucoup, et sur une peau réactive comme la tienne, ça peut picoter ou rougir, surtout sur les joues. Sa note affinité est donc basse malgré un bon prix, et il mérite d'être comparé à l'acide azélaïque, plus adapté à ton profil.",
+    "highlight": "La niacinamide : excellente molécule pour sébum, taches et barrière, mais à 10 % la tolérance devient le facteur limitant chez toi.",
+    "routineFit": "Le matin avant la crème et le SPF, il ne conflit avec rien ; évite simplement de l'empiler sur les joues les jours de rasage si ça chauffe.",
+    "reserves": [
+     "Tolérance faible dans la notation : risque de picotements et rougeurs sur peau réactive.",
+     "Si l'azélaïque Paula's Choice ou aPAD entre dans ta routine, ce sérum deviendra probablement redondant."
+    ]
+   }
   },
   {
    "id": "prod-retinal",
@@ -518,7 +563,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://tukitaki07.com/wp-content/uploads/2026/02/The-Vita-A-Retinal-Shot-Tightening-Booster-15ml.jpg"
+   "imageUrl": "https://tukitaki07.com/wp-content/uploads/2026/02/The-Vita-A-Retinal-Shot-Tightening-Booster-15ml.jpg",
+   "explanation": {
+    "whySelected": "C'est ton actif anti-âge principal, et tu le tolères remarquablement bien, zéro picotement : c'est un atout rare qu'il faut exploiter. Le rétinal est la forme de rétinoïde la plus proche de l'acide rétinoïque, donc plus rapide que le rétinol classique sur ridules, grain de peau et taches débutantes, tes priorités. À 0,1 %, le dosage est sérieux sans être extrême, et le Matrixyl en soutien vise la fermeté. Pour un homme de 40 ans avec ridules de déshydratation et débuts de lentigos, c'est exactement le type de produit qui change la peau sur quelques mois, à condition de régularité et de SPF le matin, ce que tu fais.",
+    "highlight": "Le rétinal 0,1 % : plus direct que le rétinol, il demande moins de conversions dans la peau, d'où des résultats souvent plus rapides à tolérance égale.",
+    "routineFit": "Il s'entend très bien avec l'essence AESTURA avant et la crème SoonJung après, le fameux sandwich qui protège ta barrière. En revanche, jamais le même soir que le peeling AHA/BHA.",
+    "reserves": [
+     "Reste un actif puissant : 3 soirs par semaine, c'est le bon rythme, inutile de forcer.",
+     "Le petit format 15 ml rend le prix au litre élevé, d'où une note valeur moyenne."
+    ]
+   }
   },
   {
    "id": "prod-cream-soonjung",
@@ -589,7 +643,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://cdn.bestsuppliers.com/seo_products_img/bigpiecnt/64be6bfc3d933bf0ad7634b732ea46a0.jpg!/rotate/180"
+   "imageUrl": "https://cdn.bestsuppliers.com/seo_products_img/bigpiecnt/64be6bfc3d933bf0ad7634b732ea46a0.jpg!/rotate/180",
+   "explanation": {
+    "whySelected": "C'est ta crème de scellage, matin et soir, et un choix très cohérent pour ta peau. Son rôle n'est pas d'apporter un actif spectaculaire mais de fermer la routine : garder l'eau apportée par l'AESTURA, calmer les joues réactives et protéger la barrière les soirs de rétinal. Là où une crème riche classique graisserait ton nez, celle-ci vise le confort sans lourdeur. Pour une peau mixte à sèche qui tire au réveil, c'est ce type de crème barrière régulière qui fait la différence entre une routine tolérée et une routine qui irrite.",
+    "highlight": "La philosophie SoonJung : formules courtes, apaisantes, pensées pour les peaux sensibles, avec panthénol et madécassoside en soutien de barrière.",
+    "routineFit": "Mariage parfait après l'AESTURA, et le matin elle se porte bien sous ton SPF Beauty of Joseon sans pelucher en principe.",
+    "reserves": [
+     "Pas d'actif anti-taches ou anti-âge majeur : elle entretient, elle ne corrige pas.",
+     "Les soirs de grand froid ou de joues qui tirent fort, un baume type Cicalfate ou Cicaplast en renfort localisé peut être utile."
+    ]
+   }
   },
   {
    "id": "prod-spf",
@@ -660,7 +723,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://img08.weeecdn.net/item/image/923/725/5DC13639F708AACD.jpeg!c560x560_q80.auto"
+   "imageUrl": "https://img08.weeecdn.net/item/image/923/725/5DC13639F708AACD.jpeg!c560x560_q80.auto",
+   "explanation": {
+    "whySelected": "C'est probablement le produit le plus important de toute ta routine, et sa note le dit. Avec ton phototype II probable, tes lentigos débutants et un rétinal le soir, la photoprotection quotidienne n'est pas négociable : c'est elle qui empêche les taches de s'installer et qui protège le travail du rétinal. Ce Relief Sun Aqua-Fresh a été choisi pour sa texture fluide légère, car le meilleur SPF est celui qu'on met vraiment tous les matins, en quantité suffisante, sans effet gras sur le nez ni traces blanches. Le riz et le panthénol B5 apportent le confort qui évite les tiraillements sous le solaire.",
+    "highlight": "Les filtres UV modernes SPF50+ PA++++ dans une texture sérum : haute protection sans le fini épais des solaires classiques qui découragent l'usage quotidien.",
+    "routineFit": "Il termine ta routine du matin après la crème SoonJung ; le soir, ton huile SKIN1004 le dissout complètement, la boucle est propre.",
+    "reserves": [
+     "Quantité : deux doigts de produit pour le visage, sinon la protection réelle chute fortement.",
+     "Renouveler en journée si exposition prolongée, surtout en voyage ou en extérieur."
+    ]
+   }
   },
   {
    "id": "prod-laneige-lip",
@@ -731,7 +803,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://down-sg.img.susercontent.com/file/vn-11134207-81ztc-mkal1pxqf0ud86@resize_w1200_nl"
+   "imageUrl": "https://down-sg.img.susercontent.com/file/vn-11134207-81ztc-mkal1pxqf0ud86@resize_w1200_nl",
+   "explanation": {
+    "whySelected": "C'est le petit plaisir de ta routine du soir, et sa note moyenne reflète honnêtement ce qu'il est : un masque lèvres nourrissant, pas un soin correcteur. Il est là parce que des lèvres sèches ou gercées gâchent le confort, surtout l'hiver et avec le poêle à la maison, et qu'un baume de nuit épais fait ce travail sans effort. En revanche, côté formulation, on est sur du confort et du parfum Berry plus que sur des actifs réparateurs documentés, et le prix au gramme est élevé. Il ne faut donc pas attendre de lui plus que des lèvres souples au réveil.",
+    "highlight": "La texture baume de nuit occlusive : elle limite la perte en eau pendant le sommeil, c'est son vrai mécanisme, simple et efficace.",
+    "routineFit": "Aucun conflit avec le reste de ta routine ; appliqué en dernier le soir, il ne gêne ni le rétinal ni la crème.",
+    "reserves": [
+     "Parfum présent : si tes lèvres sont irritées ou fissurées, un baume sans parfum serait plus adapté.",
+     "Rapport qualité-prix faible : des alternatives simples font presque aussi bien."
+    ]
+   }
   },
   {
    "id": "prod-cream-purito",
@@ -802,7 +883,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://www.7hada.co.nz/cdn/shop/files/PURITO_Oat-In-Calming-Gel-Cream-100ml_S_1.jpg?v=1772770366&width=750"
+   "imageUrl": "https://www.7hada.co.nz/cdn/shop/files/PURITO_Oat-In-Calming-Gel-Cream-100ml_S_1.jpg?v=1772770366&width=750",
+   "explanation": {
+    "whySelected": "Cette crème gel à l'avoine est en réserve comme alternative légère à ta SoonJung, et c'est un choix malin pour les périodes où ta peau est plus mixte que sèche, par exemple l'été ou en voyage en Asie. L'avoine est apaisante, la texture gel crème hydrate sans film gras sur la zone T, et la formule vise les peaux sensibles, donc compatible avec tes joues réactives. Par rapport à la SoonJung, elle est plus fraîche et moins enveloppante : parfaite quand la crème barrière te semblerait trop riche, moins suffisante les matins où tu tires fort.",
+    "highlight": "L'avoine colloïdale : ingrédient apaisant de référence pour les rougeurs et l'inconfort, bien adapté à ton érythrose légère.",
+    "routineFit": "Elle peut prendre le relais de la SoonJung sous le SPF les jours chauds, et le soir après l'AESTURA si ta peau est calme.",
+    "reserves": [
+     "En plein hiver, risque d'être trop légère pour tes joues et ton front qui tirent.",
+     "Pas d'actif correcteur majeur : c'est une crème de confort."
+    ]
+   }
   },
   {
    "id": "prod-glow",
@@ -873,7 +963,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://misora.md/wp-content/uploads/2021/12/Beauty_of_Joseon_Glow_serum_30ml.png"
+   "imageUrl": "https://misora.md/wp-content/uploads/2021/12/Beauty_of_Joseon_Glow_serum_30ml.png",
+   "explanation": {
+    "whySelected": "Ce sérum éclat est en réserve comme option douce pour le teint, et son intérêt pour toi est double : apporter de la luminosité sans acides agressifs, et soutenir l'hydratation les jours où ta peau paraît terne ou fatiguée. Beauty of Joseon travaille des formules inspirées de la tradition coréenne, souvent bien tolérées, ce qui compte avec ta réactivité. Il ne remplacera ni le rétinal pour les ridules ni l'azélaïque pour les rougeurs et taches, mais comme sérum de confort et d'éclat les soirs sans actif fort, il a sa place. Sa note est bonne sans être exceptionnelle, car les dosages des actifs éclat ne sont pas tous publiés.",
+    "highlight": "Les ingrédients traditionnels coréens associés à la propolis ou au riz selon les versions : visent éclat et apaisement en douceur plutôt qu'exfoliation.",
+    "routineFit": "Idéal les soirs sans rétinal, après l'AESTURA et avant la crème, pour une routine de récupération qui garde le teint lumineux.",
+    "reserves": [
+     "Effet éclat cosmétique plus que correction durable des taches.",
+     "Vérifier la version exacte et sa composition si tu le rachètes, les formules de la marque évoluent."
+    ]
+   }
   },
   {
    "id": "prod-kiso-azelaic",
@@ -944,7 +1043,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://m.media-amazon.com/images/I/71I4+1M9Z0L._AC_SL640_.jpg"
+   "imageUrl": "https://m.media-amazon.com/images/I/71I4+1M9Z0L._AC_SL640_.jpg",
+   "explanation": {
+    "whySelected": "Ce sérum est en réserve et il vise juste sur le papier : l'acide azélaïque est ton composant chouchou, pertinent pour rougeurs, microkystes du nez et taches débutantes. Le problème, et sa note le sanctionne, c'est le manque de transparence : INCI non vérifié à la source, dosage d'azélaïque non confirmé, peu de recul indépendant. Pour une molécule où le pourcentage change tout, entre 10 et 20 %, ne pas savoir ce qu'il y a dedans empêche de le recommander fort. Il peut dépanner, mais comparé au Paula's Choice 10 % documenté ou à l'aPAD doux, il part avec un handicap de fiabilité.",
+    "highlight": "L'acide azélaïque : molécule polyvalente rare, à la fois anti-rougeurs, anti-imperfections et anti-taches, très adaptée à ton profil.",
+    "routineFit": "S'il est utilisé, plutôt le matin ou les soirs sans rétinal, en évitant d'empiler avec le peeling AHA/BHA.",
+    "reserves": [
+     "INCI non vérifié et dosage inconnu : c'est la réserve principale, pas la molécule.",
+     "Ne pas racheter sans composition claire ; les alternatives documentées sont préférables."
+    ]
+   }
   },
   {
    "id": "prod-cosrx-retinol-03",
@@ -1018,7 +1126,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://myqbeaute.com/wp-content/uploads/2025/01/COSRX_TheRetinol0.3Cream20ml_2-1200x1200.webp"
+   "imageUrl": "https://myqbeaute.com/wp-content/uploads/2025/01/COSRX_TheRetinol0.3Cream20ml_2-1200x1200.webp",
+   "explanation": {
+    "whySelected": "Ce rétinol 0,3 % est en réserve comme plan B de ton Celimax, et il faut comprendre la différence : le rétinol demande plus d'étapes de conversion dans la peau que le rétinal, donc à tolérance comparable, ton Celimax 0,1 % est probablement plus efficace. L'intérêt du COSRX, c'est sa texture crème avec vitamine E et panthénol, souvent plus douce et facile à étaler, utile si un jour ta peau devient plus sensible, en hiver ou après un voyage ensoleillé. Le dosage 0,3 % est publié, ce qui donne une fiabilité correcte. C'est une réserve de sécurité, pas un progrès par rapport à ton actif actuel.",
+    "highlight": "Le rétinol 0,3 % dosé et annoncé : transparence appréciable, niveau intermédiaire adapté à une peau déjà habituée aux rétinoïdes.",
+    "routineFit": "À utiliser à la place du Celimax, jamais en plus le même soir ; même logique sandwich avec AESTURA et SoonJung.",
+    "reserves": [
+     "Moins direct que ton rétinal actuel : ne t'attends pas à mieux, plutôt à plus doux.",
+     "Mêmes précautions : pas le même soir que le peeling AHA/BHA, SPF obligatoire le matin."
+    ]
+   }
   },
   {
    "id": "prod-to-aha-bha",
@@ -1098,7 +1215,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://cityshop.com.bd/public/storage/images/products/product_1769771609_3392.jpg"
+   "imageUrl": "https://cityshop.com.bd/public/storage/images/products/product_1769771609_3392.jpg",
+   "explanation": {
+    "whySelected": "Ce peeling est le produit le plus agressif de ton stock, et sa note basse en affinité est un avertissement, pas un jugement sur son efficacité. AHA 30 % plus BHA 2 %, c'est une exfoliation intensive qui peut lisser le grain de peau et aider le nez congestionné, et tu l'as toléré une fois par semaine pendant deux ans, ce qui prouve une certaine robustesse. Mais avec tes joues réactives au rasage, ton érythrose et un rétinal régulier, le risque de brûlure ou de rougeurs durables est réel. Aujourd'hui, l'azélaïque et le rétinal couvrent tes objectifs avec beaucoup moins de danger.",
+    "highlight": "Le duo AHA 30 % / BHA 2 % : dosages publiés et puissants, le BHA pénètre le sébum du nez, les AHA travaillent la surface.",
+    "routineFit": "Si tu l'utilises encore : soir sans rétinal ni autre acide, peau sèche, 10 minutes maximum, puis crème barrière, et jamais après rasage de près.",
+    "reserves": [
+     "Tolérance très faible dans la notation : c'est le produit à manier avec le plus de prudence de ta réserve.",
+     "À envisager de sortir définitivement de ta routine si l'azélaïque s'installe."
+    ]
+   }
   },
   {
    "id": "prod-ksecret-retinal",
@@ -1172,7 +1298,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://www.efectoglow.com/cdn/shop/files/KSECRET-SEOUL1988SerumRetinalLiposome2_BlackGin_1_68c9392d-0e12-410a-991f-e7647f0881e0.png?v=1775355965&width=416"
+   "imageUrl": "https://www.efectoglow.com/cdn/shop/files/KSECRET-SEOUL1988SerumRetinalLiposome2_BlackGin_1_68c9392d-0e12-410a-991f-e7647f0881e0.png?v=1775355965&width=416",
+   "explanation": {
+    "whySelected": "Ce sérum au rétinal liposome est en réserve comme alternative à ton Celimax, avec une promesse intéressante : encapsuler le rétinal pour le diffuser plus progressivement, donc potentiellement moins d'irritation, plus du ginseng noir en soutien anti-âge. Pour toi qui tolères déjà très bien le Celimax, le gain serait surtout la douceur et la texture sérum 30 ml, plus généreuse que les 15 ml actuels. En revanche, le 2 % affiché correspond au complexe liposome, pas à 2 % de rétinal pur, et le dosage réel n'est pas clairement publié : d'où le malus de fiabilité et une note inférieure à ton produit actuel malgré un concept séduisant.",
+    "highlight": "Le rétinal encapsulé en liposomes : technologie censée améliorer stabilité et tolérance, pertinente si ta peau devient plus sensible.",
+    "routineFit": "À la place du Celimax les soirs de rétinoïde, avec le même sandwich AESTURA et SoonJung ; jamais cumulé avec lui ni avec le peeling.",
+    "reserves": [
+     "Dosage réel de rétinal non publié : impossible de le comparer honnêtement au 0,1 % du Celimax.",
+     "Marketing 2 % trompeur si on le lit comme du rétinal pur."
+    ]
+   }
   },
   {
    "id": "prod-to-nmf",
@@ -1249,7 +1384,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dw4cdaf4db/Images/products/The%20Ordinary/rdn-natural-moisturizing-factors-ha-100ml.png?sw=340&sh=340&sm=fit"
+   "imageUrl": "https://theordinary.com/dw/image/v2/BFKJ_PRD/on/demandware.static/-/Sites-deciem-master/default/dw4cdaf4db/Images/products/The%20Ordinary/rdn-natural-moisturizing-factors-ha-100ml.png?sw=340&sh=340&sm=fit",
+   "explanation": {
+    "whySelected": "Cette crème est en réserve comme hydratant simple et très bon marché, et c'est exactement son rôle : les Natural Moisturizing Factors reproduisent les composants hydratants naturels de la peau, acides aminés et acide hyaluronique, sans parfum ni actif agressif. Pour tes joues qui tirent et ta barrière à soutenir, c'est une base saine, notamment en dépannage, en voyage ou les jours où tu veux une routine minimale. Elle ne corrigera ni taches ni ridules, et sa texture peut être un peu pâteuse si on en met trop, mais en rapport qualité-prix et tolérance, c'est une valeur sûre de ta réserve.",
+    "highlight": "Les NMF, facteurs naturels d'hydratation : ils aident la peau à retenir l'eau comme elle le fait naturellement, sans irriter.",
+    "routineFit": "Compatible avec tout : sous le SPF le matin en couche fine, ou le soir après le rétinal si la SoonJung vient à manquer.",
+    "reserves": [
+     "Texture parfois difficile à étaler et peut pelucher sous certains SPF si couche trop épaisse.",
+     "Aucun actif correcteur : confort uniquement."
+    ]
+   }
   },
   {
    "id": "prod-isntree-ha-essence",
@@ -1320,7 +1464,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://cdn.greensoft.mn/uploads/site/1524/photos/module_product/20240627174228_5cbd5e43acda53a6b6ecb5499eec5037.jpg"
+   "imageUrl": "https://cdn.greensoft.mn/uploads/site/1524/photos/module_product/20240627174228_5cbd5e43acda53a6b6ecb5499eec5037.jpg",
+   "explanation": {
+    "whySelected": "Cette essence à l'acide hyaluronique est en réserve comme renfort d'hydratation, et son argument est la diversité des poids moléculaires : plusieurs tailles d'acide hyaluronique pour hydrater en surface et un peu plus profond, avec un fini non collant. Pour tes ridules de déshydratation et ton front qui tire au réveil, ce type de couche d'eau avant la crème est pertinent, surtout l'hiver avec le chauffage et le poêle. Elle ne remplace pas les céramides de l'AESTURA pour la barrière, mais en alternance ou en superposition les jours de peau assoiffée, elle apporte ce repulpé immédiat que tu recherches.",
+    "highlight": "Les 8 types d'acide hyaluronique : chaque poids moléculaire cible une profondeur différente, de la surface au repulpé visible.",
+    "routineFit": "Sur peau légèrement humide après le nettoyage, avant l'AESTURA ou à sa place, puis toujours scellée par une crème sinon l'eau s'évapore.",
+    "reserves": [
+     "Sans crème par-dessus, l'acide hyaluronique seul peut laisser une sensation de tiraillement.",
+     "Effet surtout hydratant et temporaire, pas correcteur de taches ou de rougeurs."
+    ]
+   }
   },
   {
    "id": "prod-to-soothing-barrier",
@@ -1397,7 +1550,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://cdn.notinoimg.com/detail_main_hq/the_ordinary/769915233247_3/the-ordinary-soothing-barrier-support-serum-siero-per-ripristinare-la-barriera-cutanea___231002.jpg"
+   "imageUrl": "https://cdn.notinoimg.com/detail_main_hq/the_ordinary/769915233247_3/the-ordinary-soothing-barrier-support-serum-siero-per-ripristinare-la-barriera-cutanea___231002.jpg",
+   "explanation": {
+    "whySelected": "Ce sérum est en réserve, mais c'est un des plus pertinents pour ton profil : vitamine B12, céramides et actifs apaisants visent exactement tes rougeurs, tes joues réactives au rasage et ta barrière à renforcer. Là où beaucoup de sérums apaisants sont de simples gels d'eau, celui-ci a une vraie logique de réparation épidermique, avec une INCI claire et une marque transparente sur les dosages. Pour les périodes où ta peau chauffe, après la tondeuse ou un soir de rétinal un peu trop enthousiaste, c'est le produit SOS intelligent de ta réserve, et il pourrait même mériter une place régulière les soirs sans actif fort.",
+    "highlight": "La vitamine B12 associée aux céramides : duo apaisant et réparateur, la couleur rosée du sérum vient d'ailleurs de la B12.",
+    "routineFit": "Parfait les soirs sans rétinal, après l'AESTURA, ou en couche ciblée sur les joues après rasage ; aucun conflit majeur avec ta routine.",
+    "reserves": [
+     "Petit format 15 ml et prix au litre élevé pour un usage quotidien sur tout le visage.",
+     "Texture et couleur rosée peuvent surprendre au début."
+    ]
+   }
   },
   {
    "id": "prod-to-copper-peptides",
@@ -1476,7 +1638,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://cosmetis.com/media/catalog/product/cache/8357f3cfca25f65dc286e017d4e3bdcd/c/t/ct206930-theordinary_multi-peptide_copper_peptides_serum_30ml_4.jpg"
+   "imageUrl": "https://cosmetis.com/media/catalog/product/cache/8357f3cfca25f65dc286e017d4e3bdcd/c/t/ct206930-theordinary_multi-peptide_copper_peptides_serum_30ml_4.jpg",
+   "explanation": {
+    "whySelected": "Ce sérum aux peptides de cuivre est en réserve comme actif anti-âge avancé, et c'est un des produits les mieux notés de ton stock pour de bonnes raisons : les peptides de cuivre sont documentés pour fermeté, élasticité et qualité de peau, avec une formule transparente et dosée à 1 %. Pour toi, à 40 ans, avec ridules et débuts de perte de fermeté, c'est un complément logique au rétinal, à condition de bien les séparer. Le prix est élevé, mais c'est un des rares produits où le coût correspond à un actif réellement coûteux et étudié, pas seulement à du marketing.",
+    "highlight": "Les peptides de cuivre 1 % : molécule de signal qui soutient collagène et réparation, parmi les actifs anti-âge les mieux documentés après les rétinoïdes.",
+    "routineFit": "Plutôt le matin, ou les soirs sans rétinal ; évite de le cumuler avec des acides forts et le peeling AHA/BHA qui peuvent déstabiliser les peptides.",
+    "reserves": [
+     "Prix élevé : à réserver à un usage régulier et ciblé pour en tirer le bénéfice.",
+     "Ne pas empiler avec vitamine C pure ou acides forts le même moment sans précaution."
+    ]
+   }
   },
   {
    "id": "prod-avene-cicalfate",
@@ -1547,7 +1718,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://leadersante-pharmacie.fr/media/catalog/product/cache/2a4af1f2df657f058001dd91328a7897/0/3/03282770204667_A1R1_ad3a.jpeg"
+   "imageUrl": "https://leadersante-pharmacie.fr/media/catalog/product/cache/2a4af1f2df657f058001dd91328a7897/0/3/03282770204667_A1R1_ad3a.jpeg",
+   "explanation": {
+    "whySelected": "Cicalfate+ est ton pansement de réserve, et sa note élevée reflète des décennies de recul en pharmacie. Son rôle chez toi n'est pas quotidien mais ciblé : joues qui brûlent après la tondeuse, zone irritée, petit bouton gratté sur le nez, peau qui a trop réagi un soir. L'effet barrière protecteur immédiat calme et isole pendant que la peau se répare. Pour une peau réactive avec érythrose légère, avoir ce type de crème réparatrice sous la main évite de transformer une irritation passagère en rougeurs qui durent. En revanche, en crème de tous les jours sur tout le visage, elle serait trop riche pour ta zone T.",
+    "highlight": "Le sucralfate et les actifs réparateurs Avène : logique de pansement cutané, pensée pour protéger et favoriser la réparation des zones abîmées.",
+    "routineFit": "En couche localisée le soir sur les zones irritées, après ta routine ou à la place de la crème sur ces zones ; évite le nez congestionné en couche épaisse.",
+    "reserves": [
+     "Texture riche et blanche : pas adaptée en crème quotidienne pour peau mixte.",
+     "Ne traite pas la cause des microkystes, seulement l'irritation."
+    ]
+   }
   },
   {
    "id": "prod-haruharu-essence",
@@ -1618,7 +1798,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://www.mindfulmarketbb.com/web/image/product.template/200120/image_512/%5B209698-BB%5D%20Haruharu%20Wonder%20Black%20Rice%20Probiotics%20Barrier%20Essence%2030ml?unique=f1644c7"
+   "imageUrl": "https://www.mindfulmarketbb.com/web/image/product.template/200120/image_512/%5B209698-BB%5D%20Haruharu%20Wonder%20Black%20Rice%20Probiotics%20Barrier%20Essence%2030ml?unique=f1644c7",
+   "explanation": {
+    "whySelected": "Cette essence au riz noir fermenté est en réserve comme alternative nourrissante à l'AESTURA, avec une texture laiteuse plus enveloppante. Les ferments et probiotiques visent la barrière et l'équilibre de la peau, ce qui parle à ton profil réactif, et le riz noir apporte antioxydants et confort. Pour les matins où tu tires fort ou les soirs d'hiver, elle peut donner ce sentiment de peau nourrie que les essences aqueuses n'apportent pas. Son format 30 ml est petit, donc plutôt un produit plaisir ou de rotation qu'un pilier quotidien, mais sa formule est cohérente et bien tolérée en général.",
+    "highlight": "Le riz noir fermenté et les probiotiques : soutien du microbiome et de la barrière, approche douce adaptée aux peaux sensibles.",
+    "routineFit": "À la place de l'AESTURA certains soirs, avant la SoonJung ; les soirs de rétinal, elle peut servir de couche tampon confortable.",
+    "reserves": [
+     "Petit format : prix au litre élevé si usage quotidien.",
+     "Texture laiteuse : sur le nez gras, appliquer en couche fine."
+    ]
+   }
   },
   {
    "id": "prod-ilso-sebum",
@@ -1689,7 +1878,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://ilso.kr/web/product/small/202408/c36b1f6ecc4d255cf2740f4cfd64441f.jpg"
+   "imageUrl": "https://ilso.kr/web/product/small/202408/c36b1f6ecc4d255cf2740f4cfd64441f.jpg",
+   "explanation": {
+    "whySelected": "Ce produit est en réserve pour un usage très ciblé : ramollir le sébum et les points noirs du nez sans arracher. L'idée te parle forcément, vu tes microkystes persistants sur le nez, et une approche douce vaut mieux que presser ou frotter. Mais je dois être honnête : c'est un des produits les moins bien documentés de ton stock, avec peu de recul indépendant, des dosages flous et une efficacité réelle difficile à vérifier. Sa note basse reflète ce manque de preuves, pas forcément un mauvais produit. À tester prudemment sur le nez uniquement, en observant si les pores paraissent vraiment plus nets, sans en attendre un miracle.",
+    "highlight": "Les agents ramollissant le sébum : concept intéressant pour la zone T, à condition que la formule soit réellement efficace, ce qui reste à prouver.",
+    "routineFit": "Usage ponctuel le soir sur le nez, avant le nettoyage, jamais sur les joues réactives ni le même soir que le peeling.",
+    "reserves": [
+     "Preuves et dosages faibles : malus de fiabilité important.",
+     "Risque de déception si tu attends l'effet d'un BHA documenté ; l'azélaïque reste une piste plus solide pour tes microkystes."
+    ]
+   }
   },
   {
    "id": "prod-to-squalane-cleanser",
@@ -1766,7 +1964,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://myserrena.com/142-large_default/squalane-cleanser-50ml.jpg"
+   "imageUrl": "https://myserrena.com/142-large_default/squalane-cleanser-50ml.jpg",
+   "explanation": {
+    "whySelected": "Ce nettoyant au squalane est en réserve comme alternative à ton huile SKIN1004, avec une logique différente : un baume-crème qui fond et dissout SPF et impuretés sans dessécher, grâce au squalane, lipide proche de ceux de la peau. Pour tes joues sensibles et les soirs où tu ne veux aucun tiraillement, c'est une option douce, notamment en voyage avec son format 50 ml. Il est un peu moins fluide et rapide qu'une huile pour un SPF tenace, et il faut bien l'émulsionner, mais sa tolérance est excellente et son prix doux. C'est une réserve de nettoyage intelligente et sans risque.",
+    "highlight": "Le squalane : lipide biomimétique qui nettoie en douceur tout en laissant la barrière confortable, idéal pour peau mixte à sèche.",
+    "routineFit": "Premier nettoyage du soir à la place de l'huile, suivi du Heimish si tu as porté du SPF ; parfait les soirs de peau fatiguée.",
+    "reserves": [
+     "Peut laisser un léger film si mal rincé, surtout sur le nez.",
+     "Format 50 ml vite terminé en usage quotidien."
+    ]
+   }
   },
   {
    "id": "prod-cerave-pm",
@@ -1837,7 +2044,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://cosibella.cz/cze_pl_CeraVe-Hydratacni-pletovy-krem-52-ml-4764_3.webp"
+   "imageUrl": "https://cosibella.cz/cze_pl_CeraVe-Hydratacni-pletovy-krem-52-ml-4764_3.webp",
+   "explanation": {
+    "whySelected": "Cette crème PM est en réserve et c'est un classique de pharmacie très bien adapté à ton profil : trois céramides essentiels, niacinamide, sans parfum, non comédogène. Elle coche tes cases, barrière, rougeurs, tolérance, avec un prix raisonnable et une énorme base d'utilisateurs. Par rapport à ta SoonJung, elle apporte en plus la niacinamide à dose modérée, mieux tolérée que ton sérum à 10 %, ce qui peut aider sébum et taches en douceur. C'est le type de crème que je peux recommander sans hésiter comme renouvellement quand ta SoonJung se terminera, ou en alternance le soir.",
+    "highlight": "Les 3 céramides essentiels plus niacinamide : réparation de barrière et apaisement dans une seule crème, exactement ton besoin.",
+    "routineFit": "Le soir après l'AESTURA, y compris les soirs de rétinal en scellage ; le matin, elle peut aussi passer sous le SPF en couche fine.",
+    "reserves": [
+     "Texture lotion : les soirs de peau très sèche, tu pourrais vouloir plus riche sur les joues.",
+     "La niacinamide, même modérée, peut picoter les jours de rasage irritant."
+    ]
+   }
   },
   {
    "id": "prod-skin1004-sun-serum",
@@ -1908,7 +2124,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://cdn.shopify.com/s/files/1/0668/0022/2505/products/1692254035331_aadc6a3a36ef4a19bac6269b7efc1b15.jpg?v=1754825497&width=960&height=1120&crop=center"
+   "imageUrl": "https://cdn.shopify.com/s/files/1/0668/0022/2505/products/1692254035331_aadc6a3a36ef4a19bac6269b7efc1b15.jpg?v=1754825497&width=960&height=1120&crop=center",
+   "explanation": {
+    "whySelected": "Ce solaire en réserve est l'alternative directe à ton Beauty of Joseon, et il est excellent : SPF50+ PA++++, texture sérum légère, centella et acide hyaluronique pour le confort. Pour ton phototype et tes taches débutantes, avoir un deuxième SPF que tu aimes porter est stratégique, car la régularité fait la protection. Sa texture hydratante convient aux matins où ta peau tire, et la centella parle à ta réactivité. Le choix entre lui et le Relief Sun se jouera sur le fini que tu préfères sur le nez et sous ta crème, pas sur l'efficacité, les deux étant de très bons solaires coréens modernes.",
+    "highlight": "La centella associée à l'acide hyaluronique dans un SPF : protection haute avec apaisement et hydratation, pensée pour peaux sensibles.",
+    "routineFit": "En dernière étape du matin, en quantité suffisante ; le soir, ton huile de la même marque le retire parfaitement.",
+    "reserves": [
+     "Comme tout SPF, protection réelle seulement si quantité suffisante et renouvellement en exposition.",
+     "Fini hydratant : sur le nez, poudre ou couche plus fine si brillance."
+    ]
+   }
   },
   {
    "id": "prod-isntree-ultra-ha",
@@ -1979,7 +2204,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://down-sg.img.susercontent.com/file/sg-11134207-7rbky-lqmyudaged6tcf@resize_w1920_nl.webp"
+   "imageUrl": "https://down-sg.img.susercontent.com/file/sg-11134207-7rbky-lqmyudaged6tcf@resize_w1920_nl.webp",
+   "explanation": {
+    "whySelected": "Ce sérum hyaluronique est en réserve comme renfort d'hydratation ciblée, avec des acides hyaluroniques de très bas poids moléculaire censés pénétrer plus profondément que les formes classiques. Pour tes ridules de déshydratation, surtout au front et au contour des yeux, ce type de sérum avant la crème peut visiblement repulper et lisser temporairement. Il est doux, sans conflit, et facile à insérer matin ou soir. Sa limite est claire : il hydrate, il ne corrige ni rougeurs ni taches ni microkystes. C'est donc un soutien de confort, à utiliser quand ta peau a soif, pas un pilier de traitement.",
+    "highlight": "L'acide hyaluronique ultra bas poids moléculaire : plus il est petit, plus il peut diffuser dans les couches superficielles et repulper les ridules de déshydratation.",
+    "routineFit": "Sur peau humide après l'essence, avant la crème ; les soirs de rétinal, il peut aider le confort sans interférer.",
+    "reserves": [
+     "Toujours sceller avec une crème, sinon effet tiraillement possible en air sec.",
+     "Bénéfice temporaire : ne remplace ni céramides ni actifs correcteurs."
+    ]
+   }
   },
   {
    "id": "prod-marymay-eye",
@@ -2050,7 +2284,16 @@
      "status": "verify"
     }
    },
-   "imageUrl": "https://skincareshop.com.bd/wp-content/uploads/2024/07/MaryMay-Tranexamic-AcidGlutathione-Eye-Cream-12gm-4.jpg"
+   "imageUrl": "https://skincareshop.com.bd/wp-content/uploads/2024/07/MaryMay-Tranexamic-AcidGlutathione-Eye-Cream-12gm-4.jpg",
+   "explanation": {
+    "whySelected": "Ce contour des yeux est en réserve et il vise un objectif précis chez toi : ridules périorbitaires et éclat du regard, avec acide tranexamique et glutathion, deux actifs intéressants pour les cernes pigmentaires et l'uniformité. C'est plus pertinent qu'une simple crème hydratante pour les yeux, car le tranexamique est documenté sur les taches, ce qui rejoint ta priorité héliodermie. La zone du contour des yeux est fine et réactive, donc une formule dédiée et douce a du sens, plutôt que d'y étendre ton rétinal. Le format 12 g semble petit mais un contour des yeux s'utilise en quantité minuscule, il durera longtemps.",
+    "highlight": "L'acide tranexamique : actif anti-taches reconnu, ici décliné pour cernes et irrégularités pigmentaires du contour de l'œil.",
+    "routineFit": "Matin et soir en tapotant doucement, avant ou après la crème visage selon la texture ; évite d'y superposer le rétinal.",
+    "reserves": [
+     "Effet sur les cernes vasculaires ou creux limité : il vise surtout la pigmentation et l'hydratation.",
+     "Petit format : ne pas utiliser sur tout le visage, ce n'est pas son rôle."
+    ]
+   }
   },
   {
    "id": "prod-pc-azelaic",
@@ -2121,7 +2364,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://hrd-live.cdn.scayle.cloud/images/0b82a9abc7ec26741c024f65c970aa39.jpg?brightness=1&width=922&height=1230&quality=75&bg=ffffff"
+   "imageUrl": "https://hrd-live.cdn.scayle.cloud/images/0b82a9abc7ec26741c024f65c970aa39.jpg?brightness=1&width=922&height=1230&quality=75&bg=ffffff",
+   "explanation": {
+    "whySelected": "C'est une des pistes d'achat les plus fortes pour toi, et sa note affinité le montre. L'acide azélaïque 10 % est exactement la molécule de ton profil : rougeurs et érythrose, microkystes du nez, taches débutantes, avec en plus un peu de BHA doux et de la réglisse apaisante et éclaircissante. Paula's Choice publie ses dosages, la formule est documentée et le recul est important, ce qui le place loin devant le KISO opaque de ta réserve. Pour un homme de 40 ans avec ton trio rougeurs, sébum localisé et lentigos, c'est probablement l'actif qui te manque encore dans la routine, en complément du rétinal.",
+    "highlight": "L'acide azélaïque 10 % : dose efficace et généralement bien tolérée, polyvalente rougeurs, imperfections et taches, rare combinaison.",
+    "routineFit": "Plutôt le matin sous crème et SPF, ou les soirs sans rétinal au début ; il peut à terme remplacer ton sérum niacinamide 10 % moins bien toléré.",
+    "reserves": [
+     "Prix élevé pour 30 ml : c'est un investissement ciblé, pas un produit de fond.",
+     "Peut picoter les premières applications, surtout sur les joues après rasage : introduire progressivement."
+    ]
+   }
   },
   {
    "id": "prod-gg-apad",
@@ -2192,7 +2444,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://www.apoteket.se/produktbilder/custom/B07419js.jpg"
+   "imageUrl": "https://www.apoteket.se/produktbilder/custom/B07419js.jpg",
+   "explanation": {
+    "whySelected": "L'aPAD est l'autre grande piste azélaïque, et pour ta peau réactive, c'est peut-être la plus maligne. Il utilise un dérivé d'acide azélaïque, l'azeclair à 20 %, conçu pour être beaucoup plus doux que l'acide pur tout en gardant l'action sur sébum, rougeurs et imperfections. Geek & Gorgeous est transparent sur les dosages, les prix sont doux et la tolérance annoncée est excellente, ce qui correspond à tes joues sensibles et à ton érythrose. Comparé au Paula's Choice plus puissant mais plus cher et potentiellement picotant, l'aPAD est l'option régulière, quotidienne, sans drame, que tu pourras tenir sur la durée.",
+    "highlight": "L'azeclair, dérivé d'azélaïque : même famille d'action, tolérance supérieure, idéal quand la régularité compte plus que la puissance brute.",
+    "routineFit": "Matin ou soir, y compris en alternance avec le rétinal ; il s'entend bien avec AESTURA et SoonJung et peut remplacer la niacinamide 10 %.",
+    "reserves": [
+     "Dérivé moins étudié que l'acide azélaïque pur 10 à 20 % : effet peut être plus lent.",
+     "Disponibilité hors tes marchands favoris habituels selon les périodes, à vérifier au moment de l'achat."
+    ]
+   }
   },
   {
    "id": "prod-lrp-cicaplast",
@@ -2263,7 +2524,16 @@
      "status": "ok"
     }
    },
-   "imageUrl": "https://universpharmacie.fr/31568-large_default/cicaplast-baume-b5-la-roche-posay-40ml.webp"
+   "imageUrl": "https://universpharmacie.fr/31568-large_default/cicaplast-baume-b5-la-roche-posay-40ml.webp",
+   "explanation": {
+    "whySelected": "Le Cicaplast Baume B5+ est une piste d'achat de type assurance : pas un produit de routine quotidienne, mais le baume réparateur de référence à avoir quand ta peau dérape. Panthénol 5 %, madécassoside et agents protecteurs visent joues qui tirent, plaques rouges après tondeuse, irritation après un soir d'actif trop fort ou un voyage fatigant. Pour ton profil réactif, c'est le complément logique de ta réserve, dans la même famille que le Cicalfate que tu as déjà, avec une texture baume très enveloppante. Sa note élevée vient de son efficacité réparatrice et de son recul énorme en pharmacie.",
+    "highlight": "Le panthénol 5 % plus madécassoside : duo réparateur et apaisant de référence pour barrière abîmée et rougeurs.",
+    "routineFit": "En couche ciblée le soir sur les zones irritées, ou en masque de récupération les soirs sans rétinal ; évite le nez en couche épaisse au quotidien.",
+    "reserves": [
+     "Trop riche et occlusif pour ta zone T en usage quotidien sur tout le visage.",
+     "Tu as déjà le Cicalfate en réserve : les deux se recouvrent, un seul suffit à la fois."
+    ]
+   }
   }
  ],
  "units": [

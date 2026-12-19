@@ -1,7 +1,7 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MySkink</title><meta name="theme-color" content="#50684D">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{--cream:#F5F0E7;--beige:#DED4C5;--sage:#9CAE98;--accent:#50684D;--text:#30372F;--surface:#FFFEFA}
 *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:92px}
@@ -27,6 +27,9 @@ input,select,textarea{width:100%;min-height:48px;border:1px solid var(--beige);b
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:26px;font-weight:700;color:var(--accent)}
 .toast{position:fixed;left:14px;right:14px;bottom:96px;background:var(--text);color:var(--surface);padding:14px;border-radius:16px;z-index:30;text-align:center}
 .hidden{display:none}label{font-weight:600;display:block;margin:14px 0 6px}
+.explain{background:var(--surface);border:1px solid var(--beige);border-radius:18px;padding:14px;margin:12px 0;line-height:1.55}
+.explain h3{margin:0 0 8px;color:var(--accent);font-family:Georgia,serif;font-weight:500}
+.explain p{margin:0}.sheet li{margin:6px 0;line-height:1.5}
 </style></head><body>
 <header><h1>MySkink</h1><button id="settingsBtn" aria-label="Réglages">⚙️ Réglages</button></header>
 <main id="app"><p>Chargement de ta routine…</p></main>
@@ -93,16 +96,19 @@ function delFav(i){S.profile.favoriteActives.splice(i,1);save();render()}
 function saveSkin(){S.profile.skinType=$('#skinType').value;S.profile.concerns=$('#concerns').value.split('\n').map(x=>x.trim()).filter(Boolean);S.profile.validated=true;save();render();toast('Profil validé, affinité recalculée.')}
 function sheet(html){$('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeSheet()"><div class="sheet">${html}<p><button class="grow" onclick="closeSheet()">Fermer</button></p></div></div>`}
 function closeSheet(){$('#modal').innerHTML=''}
-function explain(id){let p=prod(id),sc=scores(p);
- let strengths=(p.expectedActions||[]),reserves=[];
- if((p.reliabilitySubs?.dosage||100)<70)reserves.push('Dosage non publié ou partiellement documenté : malus de fiabilité.');
- if((p.qualitySubs?.tolerance||100)<70)reserves.push('Tolérance à surveiller sur ta peau réactive.');
- if(p.coverage&&p.coverage.verifiedInci===false)reserves.push('INCI non vérifié à la source.');
+function explain(id){let p=prod(id),sc=scores(p),ex=p.explanation||{};
+ let strengths=(p.expectedActions||[]),reserves=[...(ex.reserves||[])];
+ if((p.reliabilitySubs?.dosage||100)<70&&!reserves.some(r=>/dosage/i.test(r)))reserves.push('Dosage non publié ou partiellement documenté : malus de fiabilité.');
+ if((p.qualitySubs?.tolerance||100)<70&&!reserves.some(r=>/tolérance|picot|irrit/i.test(r)))reserves.push('Tolérance à surveiller sur ta peau réactive.');
+ if(p.coverage&&p.coverage.verifiedInci===false&&!reserves.some(r=>/INCI/i.test(r)))reserves.push('INCI non vérifié à la source.');
  if(!reserves.length)reserves.push('Aucune réserve majeure relevée.');
- sheet(`<h2>Comprendre cette note</h2><p><b>${esc(p.brand)} ${esc(p.name)}</b></p><p class="big">${sc.pot} / 100</p>
+ sheet(`<h2>Comprendre cette note</h2><div class="row">${thumb(p)}<div><b>${esc(p.brand)} ${esc(p.name)}</b><div class="muted">${esc(p.category)} · ${esc(p.format||'')}</div></div></div><p class="big">${sc.pot} / 100</p>
  ${[['Qualité',sc.q,'40 %'],['Affinité avec Ma peau',sc.a,'40 %'],['Fiabilité',sc.r,'20 %']].map(x=>`<p>${x[0]} · ${x[2]} — <b>${x[1]}</b></p><div class="bar"><i style="width:${x[1]}%"></i></div>`).join('')}
- <h3>Points forts</h3><ul>${strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
- <h3>Réserves / malus</h3><ul>${reserves.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}
+ ${ex.whySelected?`<div class="explain"><h3>Pourquoi je l’ai sélectionné pour toi</h3><p>${esc(ex.whySelected)}</p></div>`:''}
+ ${ex.highlight?`<div class="explain"><h3>La molécule / formulation à retenir</h3><p>${esc(ex.highlight)}</p></div>`:''}
+ ${ex.routineFit?`<div class="explain"><h3>Avec ta routine</h3><p>${esc(ex.routineFit)}</p></div>`:''}
+ <h3>Points forts en résumé</h3><ul>${strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3>Réserves honnêtes / malus</h3><ul>${reserves.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}
 function detail(id){let p=prod(id),u=unitsOf(id),ev=S.evaluations[id];
  sheet(`<div class="row">${thumb(p)}<div><div class="muted">${esc(p.brand)} · ${esc(p.category)}</div><h2 style="margin:0">${esc(p.name)}</h2><span class="pill">${statusOf(id)}</span></div></div>
  <p>${(p.expectedActions||[]).map(esc).join('<br>')}</p><p class="muted">${esc(p.frequencyLabel||'')} · ${esc(p.format||'')}</p>
