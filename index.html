@@ -30,6 +30,8 @@ input,select,textarea{width:100%;min-height:48px;border:1px solid var(--beige);b
 .explain{background:var(--surface);border:1px solid var(--beige);border-radius:18px;padding:14px;margin:12px 0;line-height:1.55}
 .explain h3{margin:0 0 8px;color:var(--accent);font-family:Georgia,serif;font-weight:500}
 .explain p{margin:0}.sheet li{margin:6px 0;line-height:1.5}
+.filterlabel{font-weight:700;color:var(--accent);margin:14px 0 2px}.filters button{min-height:48px}.count{color:#5E6A5C;margin:8px 0}
+.segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--beige);padding:6px;border-radius:18px;margin:10px 0}.segmented button{border:0;background:transparent}.segmented button.on{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:0 2px 8px #30372f18}.weektable{width:100%;border-collapse:separate;border-spacing:4px}.weektable th,.weektable td{text-align:center;padding:6px 2px}.weektable th{font-size:13px;color:#5E6A5C}.weektable td:first-child{text-align:left;min-width:118px}.weekcheck{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#DCE8D8;color:#354B33;font-weight:800}.weekrest{color:#9AA397}.routinerow{cursor:pointer}.daychips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.daychips button{min-width:48px;padding:8px}.daychips button.on{background:var(--accent);color:#fff}.weekday{border-top:1px solid var(--beige);padding:10px 0}.weekday:first-of-type{border-top:0}.analysis{border-color:var(--sage);background:linear-gradient(145deg,#FFFEFA,#E4ECE1)}.request{border-top:1px solid var(--beige);padding:10px 0}.request:first-of-type{border-top:0}
 </style></head><body>
 <header><h1>MySkink</h1><button id="settingsBtn" aria-label="Réglages">⚙️ Réglages</button></header>
 <main id="app"><p>Chargement de ta routine…</p></main>
@@ -37,7 +39,7 @@ input,select,textarea{width:100%;min-height:48px;border:1px solid var(--beige);b
 <script>
 const KEY='myskink_v1_state', FAV=['YesStyle','Amazon.fr','Easypara','The Ordinary','Site officiel'];
 const QW={efficacy:40,formula:30,tolerance:15,reviews:10,value:5},AW={concerns:43.75,skin:31.25,routine:18.75,preferences:6.25},RW={inci:25,sources:30,dosage:20,independence:15,freshness:10};
-let S=null,tab='home',period=(new Date().getHours()<15?'morning':'evening'),filter='all',query='';
+let S=null,tab='home',period=(new Date().getHours()<15?'morning':'evening'),filter='all',query='',catFilter='all',merchantFilter='all',shopQuery='',shopCatFilter='all',shopMerchantFilter='all',routineView='day',editorPeriod='evening';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prod=id=>S.products.find(p=>p.id===id),unitsOf=id=>S.units.filter(u=>u.productId===id);
 function save(){localStorage.setItem(KEY,JSON.stringify(S))}
@@ -61,27 +63,156 @@ function nav(){let items=[['home','⌂','Accueil'],['products','🧴','Produits'
  $('#nav').innerHTML=items.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')}
 function go(t){tab=t;render();scrollTo(0,0)}
 function routineList(per){return [...(S.routine[per]||[])].sort((a,b)=>a.order-b.order).map(r=>prod(r.productId)).filter(Boolean)}
+
+function categories(){return[...new Set(S.products.map(p=>p.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'))}
+function hasMerchant(p,m){let v=p.prices&&p.prices[m];return m==='all'||!!(v&&v.price&&v.price!=='À vérifier')}
+function matchesQuery(p,q){return(p.brand+' '+p.name+' '+p.category).toLowerCase().includes(q.trim().toLowerCase())}
+function chip(kind,value,label,active){return `<button data-kind="${kind}" data-v="${esc(value)}" class="${active?'on':''}" onclick="setListFilter('${kind}',this.dataset.v)">${esc(label)}</button>`}
+function filterControls(kind,cat,merchant){return `<div class="filterlabel">Catégorie</div><div class="filters">${chip(kind+'Cat','all','Toutes catégories',cat==='all')}${categories().map(c=>chip(kind+'Cat',c,c,cat===c)).join('')}</div>
+ <div class="filterlabel">Site marchand</div><div class="filters">${chip(kind+'Merchant','all','Tous les sites',merchant==='all')}${FAV.map(m=>chip(kind+'Merchant',m,m,merchant===m)).join('')}</div>
+ <p><button onclick="resetListFilters('${kind}')">Réinitialiser les filtres</button></p>`}
+function setListFilter(kind,value){
+ if(kind==='prodState')filter=value; if(kind==='prodCat')catFilter=value; if(kind==='prodMerchant')merchantFilter=value;
+ if(kind==='shopCat')shopCatFilter=value; if(kind==='shopMerchant')shopMerchantFilter=value;
+ document.querySelectorAll(`button[data-kind="${kind}"]`).forEach(b=>b.classList.toggle('on',b.dataset.v===value));
+ if(kind.startsWith('prod'))updateProductList();else updateShopList()}
+function resetListFilters(kind){
+ if(kind==='prod'){filter='all';catFilter='all';merchantFilter='all';query='';let i=$('#productSearch');if(i)i.value='';
+  document.querySelectorAll('button[data-kind^="prod"]').forEach(b=>b.classList.toggle('on',b.dataset.v==='all'));updateProductList()}
+ else{shopCatFilter='all';shopMerchantFilter='all',routineView='day',editorPeriod='evening';shopQuery='';let i=$('#shopSearch');if(i)i.value='';
+  document.querySelectorAll('button[data-kind^="shop"]').forEach(b=>b.classList.toggle('on',b.dataset.v==='all'));updateShopList()}}
+function productListHTML(){let list=S.products.filter(p=>(filter==='all'||statusOf(p.id)===filter)&&(catFilter==='all'||p.category===catFilter)&&hasMerchant(p,merchantFilter)&&matchesQuery(p,query));
+ return `<p class="count">${list.length} produit${list.length>1?'s':''} affiché${list.length>1?'s':''}</p>`+(list.map(p=>card(p)).join('')||'<p>Aucun produit ne correspond à ces filtres.</p>')}
+function updateProductList(){let el=$('#productList');if(el)el.innerHTML=productListHTML()}
+function shopListHTML(){let list=[...S.products].filter(p=>(shopCatFilter==='all'||p.category===shopCatFilter)&&hasMerchant(p,shopMerchantFilter)&&matchesQuery(p,shopQuery)).sort((a,b)=>scores(b).pot-scores(a).pot);
+ return `<p class="count">${list.length} produit${list.length>1?'s':''} affiché${list.length>1?'s':''}</p>`+(list.map(p=>{
+  let entries=Object.entries(p.prices||{}).filter(([m,v])=>v.price&&v.price!=='À vérifier');
+  if(shopMerchantFilter!=='all')entries=entries.filter(([m])=>m===shopMerchantFilter);else entries=entries.slice(0,3);
+  let prices=entries.map(([m,v])=>`<span class="pill">${FAV.includes(m)?'':'Pépite hors favoris · '}${esc(m)} : ${esc(v.price)}</span>`).join('');
+  let fallback=shopMerchantFilter!=='all'?`<span class="muted small">${esc(shopMerchantFilter)} : prix à vérifier</span>`:'<span class="muted small">Prix à vérifier</span>';
+  return card(p,`<div>${prices||fallback}</div>`)}).join('')||'<p>Aucun produit ne correspond à ces filtres.</p>')}
+function updateShopList(){let el=$('#shopList');if(el)el.innerHTML=shopListHTML()}
+function analysisSection(){let reqs=S.analysisRequests||[];
+ return `<div class="card analysis"><h2 style="margin-top:0">🔎 Faire analyser un produit</h2>
+ <p class="muted">Un produit qui n’est pas encore dans MySkink ? Donne-moi son nom : Tommy l’analysera pour ta peau et l’ajoutera au catalogue mensuel, ou plus tôt si tu le lui demandes. Aucune note automatique inventée ici.</p>
+ <p><button class="primary" style="width:100%" onclick="analysisForm()">Faire analyser un produit</button></p>
+ ${reqs.length?`<h3>Demandes en attente (${reqs.length})</h3>${reqs.map(r=>`<div class="request"><b>${esc(r.brand)} ${esc(r.name)}</b><div><span class="pill warn">${esc(r.status||'En attente d’analyse de Tommy')}</span></div>
+ ${r.url?`<div class="small"><a href="${esc(r.url)}" target="_blank" rel="noopener">Voir le lien du produit</a></div>`:''}${r.note?`<div class="muted small">${esc(r.note)}</div>`:''}
+ <button onclick="deleteAnalysisRequest('${r.id}')">Retirer cette demande</button></div>`).join('')}
+ <p class="muted small">Pense à exporter ta sauvegarde depuis Réglages et à la transmettre à Tommy pour qu’il récupère tes demandes.</p>`:'<p class="muted small">Aucune demande en attente.</p>'}</div>`}
+function analysisForm(){sheet(`<h2>Faire analyser un produit</h2>
+ <p class="muted">Tommy vérifiera la formule, la compatibilité avec ta peau et ta routine, puis ajoutera le produit au catalogue mensuel ou à ta demande. L’appli ne fabrique pas de note toute seule.</p>
+ <label>Marque</label><input id="analysisBrand" placeholder="Ex. Anua" autocomplete="off">
+ <label>Nom du produit</label><input id="analysisName" placeholder="Nom exact du produit" autocomplete="off">
+ <label>Lien du produit (optionnel)</label><input id="analysisUrl" type="url" placeholder="https://…" autocomplete="off">
+ <label>Ta note pour Tommy (optionnel)</label><textarea id="analysisNote" rows="3" placeholder="Pourquoi ce produit t’intéresse ?"></textarea>
+ <p><button class="primary" style="width:100%" onclick="saveAnalysisRequest()">Envoyer la demande à Tommy</button></p>`)}
+function saveAnalysisRequest(){let brand=$('#analysisBrand').value.trim(),name=$('#analysisName').value.trim(),url=$('#analysisUrl').value.trim(),note=$('#analysisNote').value.trim();
+ if(!brand||!name)return toast('Indique la marque et le nom du produit.');
+ if(url&&!/^https?:\/\//i.test(url))return toast('Le lien doit commencer par https://');
+ let existing=S.products.find(p=>(p.brand+' '+p.name).toLowerCase()===(brand+' '+name).toLowerCase());
+ if(existing)return toast('Ce produit est déjà dans MySkink : '+existing.brand+' '+existing.name);
+ S.analysisRequests=S.analysisRequests||[];
+ if(S.analysisRequests.some(r=>(r.brand+' '+r.name).toLowerCase()===(brand+' '+name).toLowerCase()))return toast('Cette demande est déjà en attente.');
+ S.analysisRequests.unshift({id:'analysis-'+Date.now(),brand,name,url,note,status:'En attente d’analyse de Tommy',createdAt:new Date().toISOString()});
+ save();closeSheet();render();toast('Demande enregistrée. Tommy l’analysera pour toi.')}
+function deleteAnalysisRequest(id){S.analysisRequests=(S.analysisRequests||[]).filter(r=>r.id!==id);save();render();toast('Demande retirée.')}
+
+
+const DAYS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],DAYSFULL=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+function shortReason(p){let t=p.explanation?.whySelected||(p.expectedActions||[])[0]||'';let m=t.match(/^[^.!?]+[.!?]/);return m?m[0]:t}
+function purchaseProposalsSection(){let list=S.products.filter(p=>stockCount(p.id)===0).sort((a,b)=>scores(b).pot-scores(a).pot);
+ if(!list.length)return `<div class="card"><h2 style="margin-top:0">Mes propositions d’achat pour toi</h2><p>MySkinK n'a rien de mieux à te proposer</p></div>`;
+ return `<h2>Mes propositions d’achat pour toi</h2><p class="muted">Hors de ta réserve, analysées pour ta peau. Touche la note pour comprendre le choix.</p>`+list.map(p=>{let bp=bestPrice(p);
+  return card(p,`<p class="small" style="line-height:1.55">${esc(shortReason(p))}</p>
+  <p>${bp?`<span class="pill">${FAV.includes(bp.merchant)?'':'Pépite hors favoris · '}${esc(bp.merchant)} : ${esc(bp.price)}${bp.per100?' · '+esc(bp.per100):''}</span>`:'<span class="muted small">Prix à vérifier chez tes marchands favoris</span>'}</p>
+  <p><button onclick="explain('${p.id}')">Comprendre cette note</button> <button onclick="detail('${p.id}')">Voir la fiche</button></p>`)}).join('')}
+function freqLabel(days){if(!days||!days.length)return 'Aucun jour';if(days.length===7)return 'Tous les jours';return days.length+'x / semaine · '+days.map(d=>DAYS[d-1]).join(', ')}
+const DAYS1=['L','M','M','J','V','S','D'];
+const clone=x=>JSON.parse(JSON.stringify(x));
+function routineEntries(per,source){return [...((source||S.routine)[per]||[])].sort((a,b)=>a.order-b.order)}
+function normalizeRoutine(per,source){let box=source||S.routine;box[per]=routineEntries(per,box);box[per].forEach((r,i)=>r.order=i+1)}
+function unitById(id){return S.units.find(u=>u.id===id)}
+function soonBadge(r,short){let u=unitById(r.unitId);return u&&u.status==='soon_finished'?`<span class="pill warn">${short?'Bientôt':'Bientôt terminé'}</span>`:''}
+function setRoutineView(v){routineView=v;if(v==='editor')ensureDraft();render()}
+function dayViewHTML(){let today=((new Date().getDay()+6)%7)+1;
+ let block=per=>routineEntries(per).filter(r=>!r.hiddenInDayWeek&&(r.days||[]).includes(today)).map(r=>{let p=prod(r.productId);return p?`<article class="card routinerow" onclick="detail('${p.id}')"><div class="row">${thumb(p)}<div class="grow"><div class="muted">Étape ${r.order} · ${esc(p.category)}</div><b>${esc(p.brand)} ${esc(p.name)}</b><div>${soonBadge(r,false)}</div></div><span aria-hidden="true">›</span></div></article>`:''}).join('')||'<div class="card"><p class="muted">Rien de prévu.</p></div>';
+ return `<p class="muted">${DAYSFULL[today-1]} · les nettoyants habituels sont masqués ici, ils restent dans l’Éditeur.</p><h3>☀ Matin</h3>${block('morning')}<h3>☾ Soir</h3>${block('evening')}`}
+function weekViewHTML(){let today=((new Date().getDay()+6)%7)+1;
+ let section=(per,title)=>`<h3>${title}</h3><div style="overflow-x:auto"><table class="weektable" aria-label="${title}"><thead><tr><th style="text-align:left">Produit</th>${DAYS1.map((d,i)=>`<th${i+1===today?' style="color:var(--accent)"':''}>${d}</th>`).join('')}</tr></thead><tbody>
+ ${routineEntries(per).filter(r=>!r.hiddenInDayWeek).map(r=>{let p=prod(r.productId);if(!p)return'';return `<tr><td class="routinerow" onclick="detail('${p.id}')"><b>${esc(p.brand)}</b><br>${esc(p.name)}<br>${soonBadge(r,true)}</td>${[1,2,3,4,5,6,7].map(day=>`<td>${(r.days||[]).includes(day)?'<span class="weekcheck" aria-label="actif">✓</span>':'<span class="weekrest" aria-label="repos">·</span>'}</td>`).join('')}</tr>`}).join('')||'<tr><td colspan="8">Rien de prévu.</td></tr>'}
+ </tbody></table></div>`;
+ return `<div class="card">${section('morning','☀ MATIN')}${section('evening','☾ SOIR')}<p class="muted small">✓ jour actif · · jour de repos. Touche un produit pour ouvrir sa fiche. Les nettoyants habituels sont masqués ici.</p></div>`}
+function routineWarnings(source){let warns=[];
+ for(let per of['morning','evening'])for(let day=1;day<=7;day++){let ps=routineEntries(per,source).filter(r=>(r.days||[]).includes(day)).map(r=>prod(r.productId)).filter(Boolean);
+  for(let a of ps)for(let b of ps)if(a.id<b.id&&((a.synergyTags?.avoid||[]).includes(synergyRole(b))||(b.synergyTags?.avoid||[]).includes(synergyRole(a))))
+   warns.push(`${DAYSFULL[day-1]} ${per==='morning'?'matin':'soir'} : ${a.name} et ${b.name} ne vont pas ensemble le même ${per==='morning'?'matin':'soir'} (rétinoïde / acides forts).`)}
+ return [...new Set(warns)]}
+function ensureDraft(){if(!S.routineDraft||!S.routineDraft.morning||!S.routineDraft.evening){S.routineDraft=clone(S.routine);save()}return S.routineDraft}
+function editorHTML(){let draft=ensureDraft(),per=editorPeriod,entries=routineEntries(per,draft),warns=routineWarnings(draft);
+ let inRoutine=new Set(entries.map(r=>r.productId));
+ let options=S.products.filter(p=>!inRoutine.has(p.id)).sort((a,b)=>scores(b).pot-scores(a).pot);
+ return `<div class="card"><b>Brouillon de routine v${(S.settings.routineVersion||3)+1}</b><p class="muted">Tes changements ne touchent pas ta routine active tant que tu n’as pas validé.</p>
+ <div class="row"><button class="grow" onclick="discardDraft()">Annuler</button><button class="grow primary" onclick="validateDraft()">Valider la nouvelle version de routine</button></div></div>
+ ${warns.length?`<div class="card" style="border-color:#D9A441"><b>⚠️ Attention synergies dans le brouillon</b><ul>${warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
+ <div class="row"><button class="grow ${per==='morning'?'primary':''}" onclick="editorPeriod='morning';render()">☀ Matin</button><button class="grow ${per==='evening'?'primary':''}" onclick="editorPeriod='evening';render()">☾ Soir</button></div>
+ ${entries.map((r,i)=>{let p=prod(r.productId);if(!p)return'';return `<article class="card"><div class="row">${thumb(p)}<div class="grow"><div class="muted">Étape ${i+1} · ${esc(p.category)}${r.hiddenInDayWeek?' · masqué en Jour/Semaine':''}</div><b>${esc(p.brand)} ${esc(p.name)}</b>
+ <div>${soonBadge(r,false)}</div><div class="small muted">${freqLabel(r.days)}</div></div></div>
+ <div class="daychips">${DAYS1.map((d,di)=>`<button class="${(r.days||[]).includes(di+1)?'on':''}" aria-label="${DAYSFULL[di]}" onclick="toggleStepDay('${per}',${i},${di+1})">${d}</button>`).join('')}</div>
+ <div class="filters"><button onclick="setRoutineFreq('${per}',${i},'daily')">Tous les jours</button><button onclick="setRoutineFreq('${per}',${i},'3x')">3x / semaine</button><button onclick="setRoutineFreq('${per}',${i},'1x')">1x / semaine</button></div>
+ <div class="row" style="flex-wrap:wrap"><button onclick="moveStep('${per}',${i},-1)" ${i===0?'disabled':''} aria-label="Monter">↑</button><button onclick="moveStep('${per}',${i},1)" ${i===entries.length-1?'disabled':''} aria-label="Descendre">↓</button><button onclick="removeRoutine('${per}',${i})">Retirer du brouillon</button></div></article>`}).join('')||'<p>Aucun produit dans ce brouillon.</p>'}
+ <div class="card"><h3 style="margin-top:0">Ajouter un produit au ${per==='morning'?'matin':'soir'}</h3>
+ <label>Produit</label><select id="addRoutineProduct">${options.map(p=>`<option value="${p.id}">${esc(p.brand)} ${esc(p.name)} · ${esc(p.category)} · Potentiel ${scores(p).pot}${stockCount(p.id)?' · En stock ('+stockCount(p.id)+')':' · Hors stock'}</option>`).join('')}</select>
+ <p><button class="primary" style="width:100%" onclick="addRoutine('${per}')">Ajouter au brouillon</button></p></div>
+ <div class="row"><button class="grow" onclick="discardDraft()">Annuler</button><button class="grow primary" onclick="validateDraft()">Valider la nouvelle version de routine</button></div>`}
+function draftEntryAt(per,i){return routineEntries(per,ensureDraft())[i]}
+function toggleStepDay(per,i,day){let r=draftEntryAt(per,i);r.days=r.days||[];
+ if(r.days.includes(day)&&r.days.length===1)return toast('Au moins un jour doit rester actif.');
+ r.days=r.days.includes(day)?r.days.filter(d=>d!==day):[...r.days,day].sort((a,b)=>a-b);save();render()}
+function setRoutineFreq(per,i,kind){let r=draftEntryAt(per,i);r.days=kind==='daily'?[1,2,3,4,5,6,7]:kind==='3x'?[1,4,6]:[7];save();render();toast('Fréquence du brouillon : '+freqLabel(r.days))}
+function moveStep(per,i,dir){let draft=ensureDraft(),e=routineEntries(per,draft),j=i+dir;if(j<0||j>=e.length)return;let a=e[i].order;e[i].order=e[j].order;e[j].order=a;normalizeRoutine(per,draft);save();render()}
+function removeRoutine(per,i){let draft=ensureDraft(),r=draftEntryAt(per,i);draft[per]=draft[per].filter(x=>x!==r);normalizeRoutine(per,draft);save();render();toast('Produit retiré du brouillon, routine active inchangée.')}
+function addRoutine(per){let draft=ensureDraft(),id=$('#addRoutineProduct').value,p=prod(id);if(!p)return;
+ let unit=unitsOf(id).find(u=>u.status==='open')||unitsOf(id).find(u=>u.status==='unopened');
+ draft[per].push({unitId:unit?unit.id:null,productId:id,days:p.frequencyLabel&&/3x/.test(p.frequencyLabel)?[1,4,6]:[1,2,3,4,5,6,7],order:draft[per].length+1,hiddenInDayWeek:['prod-heimish','prod-oil-skin1004'].includes(id)});
+ save();render();toast(p.name+' ajouté au brouillon du '+(per==='morning'?'matin':'soir')+'.')}
+function discardDraft(){S.routineDraft=null;routineView='day';save();render();toast('Brouillon annulé, ta routine active est inchangée.')}
+function validateDraft(){let draft=ensureDraft();normalizeRoutine('morning',draft);normalizeRoutine('evening',draft);
+ S.routineHistory=S.routineHistory||[];S.routineHistory.unshift({at:new Date().toISOString(),version:S.settings.routineVersion||3,routine:clone(S.routine)});S.routineHistory=S.routineHistory.slice(0,20);
+ S.routine=clone(draft);S.routineDraft=null;S.settings.routineVersion=(S.settings.routineVersion||3)+1;routineView='day';save();render();
+ toast('Nouvelle routine validée : version v'+S.settings.routineVersion+'.')}
+function migrateRoutineState(){S.settings=S.settings||{};if(!S.settings.routineVersion)S.settings.routineVersion=3;
+ S.routine=S.routine||{morning:[],evening:[]};
+ for(let box of[S.routine,S.routineDraft]){if(!box)continue;for(let per of['morning','evening']){box[per]=box[per]||[];
+  box[per].forEach((r,i)=>{r.days=Array.isArray(r.days)&&r.days.length?[...new Set(r.days.filter(d=>d>=1&&d<=7))].sort((a,b)=>a-b):[1,2,3,4,5,6,7];r.order=r.order||i+1;
+   if(typeof r.hiddenInDayWeek!=='boolean')r.hiddenInDayWeek=['prod-heimish','prod-oil-skin1004'].includes(r.productId)});
+  normalizeRoutine(per,box)}}
+ if(S.routineDraft&&(!S.routineDraft.morning||!S.routineDraft.evening))S.routineDraft=null}
+
 function render(){nav();let el=$('#app');
  if(tab==='home'){let open=S.units.filter(u=>u.status==='open').length,res=S.units.filter(u=>u.status==='unopened').length;
-  el.innerHTML=`<img class="logo" src="logo.jpg" alt="Logo MySkink"><h2>${period==='morning'?'Ta routine du matin':'Ta routine du soir'}</h2>
-  <div class="row"><button class="grow ${period==='morning'?'primary':''}" onclick="period='morning';render()">☀️ Matin</button><button class="grow ${period==='evening'?'primary':''}" onclick="period='evening';render()">🌙 Soir</button></div>
+  el.innerHTML=`<img class="logo" src="logo.jpg" alt="Logo MySkink">
   ${replacementsSection()}
-  ${routineList(period).map(p=>card(p)).join('')}
+  ${analysisSection()}
+  ${purchaseProposalsSection()}
   <div class="grid"><div class="card"><div class="big">${open}</div>dans la routine</div><div class="card"><div class="big">${res}</div>en réserve</div></div>
   ${backupDue()?`<div class="card"><b>💾 Pense à ta sauvegarde</b><p class="muted">Exporte tes données depuis Réglages pour les garder en sécurité.</p></div>`:''}`}
  if(tab==='products'){let cats=['all','Dans la routine','En réserve','Bientôt terminé','Terminé','Nouveau · Hors stock'];
-  let list=S.products.filter(p=>(filter==='all'||statusOf(p.id)===filter)&&(p.brand+' '+p.name+' '+p.category).toLowerCase().includes(query.toLowerCase()));
-  el.innerHTML=`<h2>Produits (${S.products.length})</h2><input placeholder="Rechercher un produit…" value="${esc(query)}" oninput="query=this.value;render();this.focus();this.setSelectionRange(this.value.length,this.value.length)">
-  <div class="filters">${cats.map(c=>`<button class="${filter===c?'on':''}" onclick="filter='${c}';render()">${c==='all'?'Tous':c}</button>`).join('')}</div>
-  ${list.map(p=>card(p)).join('')||'<p>Aucun produit ici.</p>'}`}
- if(tab==='routine'){el.innerHTML=`<h2>Routine</h2><div class="row"><button class="grow ${period==='morning'?'primary':''}" onclick="period='morning';render()">☀️ Matin (${routineList('morning').length})</button><button class="grow ${period==='evening'?'primary':''}" onclick="period='evening';render()">🌙 Soir (${routineList('evening').length})</button></div>
-  ${routineList(period).map((p,i)=>card(p,`<p class="muted small">Étape ${i+1} · ${esc(p.frequencyLabel||'')}</p>`)).join('')}
-  <div class="card"><b>Synergies</b><p class="muted">Rétinoïde et acides forts : pas le même soir. Le peeling AHA/BHA reste à distance du rétinal.</p></div>`}
- if(tab==='shop'){let list=[...S.products].sort((a,b)=>scores(b).pot-scores(a).pot);
-  el.innerHTML=`<h2>Achats</h2><p class="muted">Marchands favoris : ${FAV.join(' · ')}</p>${list.map(p=>{
-   let prices=Object.entries(p.prices||{}).filter(([m,v])=>v.price&&v.price!=='À vérifier').slice(0,3)
-     .map(([m,v])=>`<span class="pill">${FAV.includes(m)?'':'Pépite hors favoris · '}${esc(m)} : ${esc(v.price)}</span>`).join('');
-   return card(p,`<div>${prices||'<span class="muted small">Prix à vérifier</span>'}</div>`)}).join('')}`}
+  el.innerHTML=`<h2>Produits (${S.products.length})</h2><input id="productSearch" placeholder="Rechercher un produit…" value="${esc(query)}" autocomplete="off" oninput="query=this.value;updateProductList()">
+  <div class="filterlabel">État</div><div class="filters">${cats.map(c=>chip('prodState',c,c==='all'?'Tous':c,filter===c)).join('')}</div>
+  ${filterControls('prod',catFilter,merchantFilter)}<div id="productList">${productListHTML()}</div>`}
+ if(tab==='routine'){let warns=routineView==='editor'?[]:routineWarnings();
+  el.innerHTML=`<h2>Routine <span class="pill">v${S.settings.routineVersion||3}</span></h2>
+  <div class="segmented" role="tablist" aria-label="Modes de routine">
+   <button class="${routineView==='day'?'on':''}" onclick="setRoutineView('day')">Jour</button>
+   <button class="${routineView==='week'?'on':''}" onclick="setRoutineView('week')">Semaine</button>
+   <button class="${routineView==='editor'?'on':''}" onclick="setRoutineView('editor')">Éditeur</button></div>
+  ${warns.length?`<div class="card" style="border-color:#D9A441"><b>⚠️ Attention synergies</b><ul>${warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
+  ${routineView==='day'?dayViewHTML():routineView==='week'?weekViewHTML()+`<div class="card"><b>Synergies</b><p class="muted">Rétinoïde et acides forts : pas le même soir. Le peeling AHA/BHA reste à distance du rétinal.</p></div>`:editorHTML()}`}
+ if(tab==='shop'){
+  el.innerHTML=`<h2>Achats</h2>${analysisSection()}<p class="muted">Marchands favoris : ${FAV.join(' · ')}</p>
+  <input id="shopSearch" placeholder="Rechercher dans les achats…" value="${esc(shopQuery)}" autocomplete="off" oninput="shopQuery=this.value;updateShopList()">
+  ${filterControls('shop',shopCatFilter,shopMerchantFilter)}<div id="shopList">${shopListHTML()}</div>`}
  if(tab==='skin'){let pr=S.profile;
   el.innerHTML=`<h2>Ma peau</h2><div class="card"><b>${esc(pr.skinType)}</b><p class="muted">${esc(pr.phototype||'')}</p>
   <h3>Priorités</h3>${pr.concerns.map(c=>`<span class="pill">${esc(c)}</span>`).join('')}
@@ -181,7 +312,7 @@ function chooseReplacement(sourceId,candId){let source=prod(sourceId),cand=prod(
  let finishedUnit=unitsOf(sourceId).find(u=>u.status==='finished');
  let candUnit=unitsOf(candId).find(u=>u.status==='unopened');
  if(finishedUnit&&candUnit){candUnit.status='open';candUnit.openedOn=new Date().toISOString().slice(0,10);
-  for(let per of['morning','evening'])for(let r of S.routine[per]||[])if(r.productId===sourceId){r.productId=candId;r.unitId=candUnit.id}
+  for(let per of['morning','evening'])for(let r of S.routine[per]||[])if(r.productId===sourceId){r.productId=candId;r.unitId=candUnit.id;r.hiddenInDayWeek=['prod-heimish','prod-oil-skin1004'].includes(candId)}
   save();closeSheet();render();toast(cand.name+' est en place dans ta routine, à la même place.');return}
  save();closeSheet();render();
  toast(candUnit?'Remplaçant présélectionné : il prendra la place dès que tu marqueras l’autre terminé.':'Piste présélectionnée : à acheter quand tu décideras de renouveler.')}
@@ -209,7 +340,7 @@ function finishFlow(uid){let u=S.units.find(x=>x.id===uid),p=prod(u.productId),{
 function finishWith(uid,replId){let u=S.units.find(x=>x.id===uid);u.status='finished';
  if(replId){let ru=S.units.find(x=>x.productId===replId&&x.status!=='finished');
   if(ru){ru.status='open';ru.openedOn=new Date().toISOString().slice(0,10)}
-  for(let per of['morning','evening'])for(let r of S.routine[per])if(r.productId===u.productId){r.productId=replId;if(ru)r.unitId=ru.id}}
+  for(let per of['morning','evening'])for(let r of S.routine[per])if(r.productId===u.productId){r.productId=replId;if(ru)r.unitId=ru.id;r.hiddenInDayWeek=['prod-heimish','prod-oil-skin1004'].includes(replId)}}
  save();closeSheet();render();toast(replId?'Produit terminé, remplaçant dans ta routine.':'Produit marqué terminé.')}
 function backupDue(){let d=S.settings.lastBackupAt;return!d||(Date.now()-new Date(d))>30*864e5}
 function settings(){sheet(`<h2>Réglages</h2>
@@ -225,8 +356,10 @@ function exportData(){S.settings.lastBackupAt=new Date().toISOString();save();
  a.download='myskink-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Sauvegarde exportée.')}
 async function importData(file){if(!file)return;try{let d=JSON.parse(await file.text());
  // Fusion non destructive : l'existant local gagne, on ajoute seulement ce qui manque
- for(let k of['products','units','wishes'])for(let x of d[k]||[])if(!S[k].some(y=>y.id===x.id))S[k].push(x);
+ for(let k of['products','units','wishes','analysisRequests','routineHistory']){S[k]=S[k]||[];for(let x of d[k]||[])if(!S[k].some(y=>y.id===x.id))S[k].push(x)}
  for(let k in d.evaluations||{})if(!S.evaluations[k])S.evaluations[k]=d.evaluations[k];
+ if(d.routine&&(!S.routine||(!S.routine.morning?.length&&!S.routine.evening?.length))){S.routine=d.routine;S.routineDraft=d.routineDraft||null;if(d.settings?.routineVersion)S.settings.routineVersion=d.settings.routineVersion}
+ migrateRoutineState();
  save();closeSheet();render();toast('Import fusionné, aucun choix écrasé.')}catch(e){toast('Fichier illisible.')}}
 async function syncCatalog(){let url=$('#catUrl').value.trim();if(!url)return toast('Colle l’adresse du catalogue.');
  try{let d=await(await fetch(url)).json();let list=d.products||d;let added=0;
@@ -239,6 +372,7 @@ async function init(){let catalog=await(await fetch('data.json')).json();
   // Catalogue embarqué plus récent : met à jour les fiches, jamais les choix personnels
   for(let p of catalog.products){let ex=S.products.find(x=>x.id===p.id);if(ex)Object.assign(ex,p);else S.products.push(p)}
  }else S=catalog;
+ S.analysisRequests=S.analysisRequests||[];S.wishes=S.wishes||[];S.evaluations=S.evaluations||{};S.replacementLinks=S.replacementLinks||{};S.routineHistory=S.routineHistory||[];migrateRoutineState()
  save();render();
  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 init().catch(()=>{$('#app').innerHTML='<p>Impossible de charger les données. Vérifie ta connexion puis rouvre MySkink.</p>'});
