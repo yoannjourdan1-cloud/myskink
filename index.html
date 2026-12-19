@@ -1,0 +1,169 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MySkink</title><meta name="theme-color" content="#50684D">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{--cream:#F5F0E7;--beige:#DED4C5;--sage:#9CAE98;--accent:#50684D;--text:#30372F;--surface:#FFFEFA}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:92px}
+header{position:sticky;top:0;z-index:5;background:var(--cream);padding:14px 16px 8px;display:flex;justify-content:space-between;align-items:center}
+h1{font-family:Georgia,serif;font-weight:500;margin:0;font-size:30px}h2{font-family:Georgia,serif;font-weight:500}main{max-width:760px;margin:auto;padding:8px 14px}
+button,input,select,textarea{font:inherit}button{min-height:48px;border:1px solid var(--beige);background:var(--surface);color:var(--text);border-radius:14px;padding:10px 14px;cursor:pointer}
+button.primary{background:var(--accent);color:var(--surface);border-color:var(--accent)}button:active{transform:scale(.98)}
+.card{background:var(--surface);border:1px solid var(--beige);border-radius:20px;padding:14px;margin:10px 0;box-shadow:0 2px 10px #30372f12}
+.logo{width:100%;max-height:300px;object-fit:cover;border-radius:24px}
+.row{display:flex;gap:10px;align-items:center}.grow{flex:1}.muted{color:#5E6A5C;font-size:14px}.small{font-size:13px}
+.pill{display:inline-block;background:#E4ECE1;color:var(--accent);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;margin:2px}
+.pill.warn{background:#F3E2C7;color:#7A5514}.pill.out{background:var(--beige)}
+.thumb{width:58px;height:58px;border-radius:16px;background:linear-gradient(145deg,var(--sage),var(--beige));display:flex;align-items:center;justify-content:center;font-size:26px;flex:none;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.score{min-width:64px;text-align:center;background:var(--cream);border-color:var(--sage)}.score b{font-size:22px;color:var(--accent);display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--beige);display:grid;grid-template-columns:repeat(5,1fr);padding:6px env(safe-area-inset-bottom)}
+nav button{border:0;background:transparent;border-radius:14px;font-size:12px;padding:6px 2px}nav button.on{background:#E4ECE1;color:var(--accent);font-weight:700}
+nav span{display:block;font-size:20px}.filters{display:flex;gap:8px;overflow:auto;padding:4px 0}.filters button{white-space:nowrap}.filters button.on{background:var(--accent);color:#fff}
+input,select,textarea{width:100%;min-height:48px;border:1px solid var(--beige);border-radius:14px;padding:10px;background:var(--surface);color:var(--text)}
+.modal{position:fixed;inset:0;background:#30372f88;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--cream);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px}
+.bar{height:10px;background:var(--beige);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.big{font-size:26px;font-weight:700;color:var(--accent)}
+.toast{position:fixed;left:14px;right:14px;bottom:96px;background:var(--text);color:var(--surface);padding:14px;border-radius:16px;z-index:30;text-align:center}
+.hidden{display:none}label{font-weight:600;display:block;margin:14px 0 6px}
+</style></head><body>
+<header><h1>MySkink</h1><button id="settingsBtn" aria-label="Réglages">⚙️ Réglages</button></header>
+<main id="app"><p>Chargement de ta routine…</p></main>
+<nav id="nav"></nav><div id="modal"></div><div id="toast" class="toast hidden"></div>
+<script>
+const KEY='myskink_v1_state', FAV=['YesStyle','Amazon.fr','Easypara','The Ordinary','Site officiel'];
+const QW={efficacy:40,formula:30,tolerance:15,reviews:10,value:5},AW={concerns:43.75,skin:31.25,routine:18.75,preferences:6.25},RW={inci:25,sources:30,dosage:20,independence:15,freshness:10};
+let S=null,tab='home',period=(new Date().getHours()<15?'morning':'evening'),filter='all',query='';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const prod=id=>S.products.find(p=>p.id===id),unitsOf=id=>S.units.filter(u=>u.productId===id);
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function toast(m){let t=$('#toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3200)}
+function wavg(subs,w){let n=0,d=0;for(let k in w)if(typeof subs?.[k]==='number'){n+=subs[k]*w[k];d+=w[k]}return d?n/d:0}
+function scores(p){let q=wavg(p.qualitySubs,QW),a=wavg(p.affinitySubs,AW),r=wavg(p.reliabilitySubs,RW);
+ // Recalcul affinité selon Ma peau : bonus chouchous présents dans le produit, malus tolérance faible si peau réactive
+ let txt=(p.brand+' '+p.name+' '+(p.expectedActions||[]).join(' ')).toLowerCase();
+ for(let f of S.profile.favoriteActives||[]){let key=f.name.toLowerCase().replace('acide ','').replace('céramides','céramide');if(txt.includes(key)||txt.includes(f.name.toLowerCase()))a=Math.min(100,a+3)}
+ if((p.qualitySubs?.tolerance||100)<60)a=Math.max(0,a-4);
+ return{q:Math.round(q),a:Math.round(a),r:Math.round(r),pot:Math.round(.4*q+.4*a+.2*r)}}
+function statusOf(id){let u=unitsOf(id);if(u.some(x=>x.status==='open'))return'Dans la routine';if(u.some(x=>x.status==='soon_finished'))return'Bientôt terminé';if(u.some(x=>x.status==='unopened'))return'En réserve';if(u.length)return'Terminé';return'Nouveau · Hors stock'}
+function stockCount(id){return unitsOf(id).filter(u=>u.status!=='finished').length}
+function icon(p){return {'Nettoyant':'🫧','Sérum':'💧','Toner':'🌿','Crème':'🧴','Solaire':'☀️','Exfoliant':'✨','Yeux & Lèvres':'👁️'}[p.category]||'🌱'}
+function thumb(p){return `<div class="thumb">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy" onerror="this.remove()">`:icon(p)}</div>`}
+function card(p,extra=''){let sc=scores(p),st=statusOf(p.id),ev=S.evaluations[p.id];
+ return `<article class="card"><div class="row">${thumb(p)}<div class="grow" onclick="detail('${p.id}')"><div class="muted">${esc(p.brand)} · ${esc(p.category)} · ${esc(p.format||'')}</div><b>${esc(p.name)}</b><div><span class="pill ${st.includes('Hors')?'out':st==='Bientôt terminé'?'warn':''}">${st}</span><span class="pill">${stockCount(p.id)?`En stock (${stockCount(p.id)})`:'Nouveau · Hors stock'}</span></div>
+ <div class="small muted">Mon expérience : ${ev?.score?ev.score+'/100':'— · Non évaluée'}</div></div>
+ <button class="score" onclick="explain('${p.id}')" aria-label="Comprendre cette note"><b>${sc.pot}</b>Potentiel</button></div>${extra}</article>`}
+function nav(){let items=[['home','⌂','Accueil'],['products','🧴','Produits'],['routine','☀️','Routine'],['shop','🛍️','Achats'],['skin','🌿','Ma peau']];
+ $('#nav').innerHTML=items.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')}
+function go(t){tab=t;render();scrollTo(0,0)}
+function routineList(per){return [...(S.routine[per]||[])].sort((a,b)=>a.order-b.order).map(r=>prod(r.productId)).filter(Boolean)}
+function render(){nav();let el=$('#app');
+ if(tab==='home'){let open=S.units.filter(u=>u.status==='open').length,res=S.units.filter(u=>u.status==='unopened').length;
+  el.innerHTML=`<img class="logo" src="logo.jpg" alt="Logo MySkink"><h2>${period==='morning'?'Ta routine du matin':'Ta routine du soir'}</h2>
+  <div class="row"><button class="grow ${period==='morning'?'primary':''}" onclick="period='morning';render()">☀️ Matin</button><button class="grow ${period==='evening'?'primary':''}" onclick="period='evening';render()">🌙 Soir</button></div>
+  ${routineList(period).map(p=>card(p)).join('')}
+  <div class="grid"><div class="card"><div class="big">${open}</div>dans la routine</div><div class="card"><div class="big">${res}</div>en réserve</div></div>
+  ${backupDue()?`<div class="card"><b>💾 Pense à ta sauvegarde</b><p class="muted">Exporte tes données depuis Réglages pour les garder en sécurité.</p></div>`:''}`}
+ if(tab==='products'){let cats=['all','Dans la routine','En réserve','Bientôt terminé','Terminé','Nouveau · Hors stock'];
+  let list=S.products.filter(p=>(filter==='all'||statusOf(p.id)===filter)&&(p.brand+' '+p.name+' '+p.category).toLowerCase().includes(query.toLowerCase()));
+  el.innerHTML=`<h2>Produits (${S.products.length})</h2><input placeholder="Rechercher un produit…" value="${esc(query)}" oninput="query=this.value;render();this.focus();this.setSelectionRange(this.value.length,this.value.length)">
+  <div class="filters">${cats.map(c=>`<button class="${filter===c?'on':''}" onclick="filter='${c}';render()">${c==='all'?'Tous':c}</button>`).join('')}</div>
+  ${list.map(p=>card(p)).join('')||'<p>Aucun produit ici.</p>'}`}
+ if(tab==='routine'){el.innerHTML=`<h2>Routine</h2><div class="row"><button class="grow ${period==='morning'?'primary':''}" onclick="period='morning';render()">☀️ Matin (${routineList('morning').length})</button><button class="grow ${period==='evening'?'primary':''}" onclick="period='evening';render()">🌙 Soir (${routineList('evening').length})</button></div>
+  ${routineList(period).map((p,i)=>card(p,`<p class="muted small">Étape ${i+1} · ${esc(p.frequencyLabel||'')}</p>`)).join('')}
+  <div class="card"><b>Synergies</b><p class="muted">Rétinoïde et acides forts : pas le même soir. Le peeling AHA/BHA reste à distance du rétinal.</p></div>`}
+ if(tab==='shop'){let list=[...S.products].sort((a,b)=>scores(b).pot-scores(a).pot);
+  el.innerHTML=`<h2>Achats</h2><p class="muted">Marchands favoris : ${FAV.join(' · ')}</p>${list.map(p=>{
+   let prices=Object.entries(p.prices||{}).filter(([m,v])=>v.price&&v.price!=='À vérifier').slice(0,3)
+     .map(([m,v])=>`<span class="pill">${FAV.includes(m)?'':'Pépite hors favoris · '}${esc(m)} : ${esc(v.price)}</span>`).join('');
+   return card(p,`<div>${prices||'<span class="muted small">Prix à vérifier</span>'}</div>`)}).join('')}`}
+ if(tab==='skin'){let pr=S.profile;
+  el.innerHTML=`<h2>Ma peau</h2><div class="card"><b>${esc(pr.skinType)}</b><p class="muted">${esc(pr.phototype||'')}</p>
+  <h3>Priorités</h3>${pr.concerns.map(c=>`<span class="pill">${esc(c)}</span>`).join('')}
+  <h3>Sensibilités</h3><ul>${pr.sensitivities.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+  <h3>Composants chouchous</h3>${pr.favoriteActives.map((f,i)=>`<p>${esc(f.name)} <span class="pill">${f.source==='tommy'?'Tommy':'Toi'}</span> <button onclick="delFav(${i})">Retirer</button></p>`).join('')}
+  <div class="row"><input id="favName" placeholder="Ajouter un composant chouchou"><button class="primary" onclick="addFav()">Ajouter</button></div></div>
+  <div class="card"><label>Type de peau</label><textarea id="skinType">${esc(pr.skinType)}</textarea>
+  <label>Priorités (une par ligne)</label><textarea id="concerns" rows="5">${esc(pr.concerns.join('\n'))}</textarea>
+  <p><button class="primary" onclick="saveSkin()">Valider et recalculer les notes</button></p></div>`}
+}
+function addFav(){let v=$('#favName').value.trim();if(!v)return;S.profile.favoriteActives.push({name:v,source:'user'});save();render();toast('Composant ajouté, notes recalculées.')}
+function delFav(i){S.profile.favoriteActives.splice(i,1);save();render()}
+function saveSkin(){S.profile.skinType=$('#skinType').value;S.profile.concerns=$('#concerns').value.split('\n').map(x=>x.trim()).filter(Boolean);S.profile.validated=true;save();render();toast('Profil validé, affinité recalculée.')}
+function sheet(html){$('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeSheet()"><div class="sheet">${html}<p><button class="grow" onclick="closeSheet()">Fermer</button></p></div></div>`}
+function closeSheet(){$('#modal').innerHTML=''}
+function explain(id){let p=prod(id),sc=scores(p);
+ let strengths=(p.expectedActions||[]),reserves=[];
+ if((p.reliabilitySubs?.dosage||100)<70)reserves.push('Dosage non publié ou partiellement documenté : malus de fiabilité.');
+ if((p.qualitySubs?.tolerance||100)<70)reserves.push('Tolérance à surveiller sur ta peau réactive.');
+ if(p.coverage&&p.coverage.verifiedInci===false)reserves.push('INCI non vérifié à la source.');
+ if(!reserves.length)reserves.push('Aucune réserve majeure relevée.');
+ sheet(`<h2>Comprendre cette note</h2><p><b>${esc(p.brand)} ${esc(p.name)}</b></p><p class="big">${sc.pot} / 100</p>
+ ${[['Qualité',sc.q,'40 %'],['Affinité avec Ma peau',sc.a,'40 %'],['Fiabilité',sc.r,'20 %']].map(x=>`<p>${x[0]} · ${x[2]} — <b>${x[1]}</b></p><div class="bar"><i style="width:${x[1]}%"></i></div>`).join('')}
+ <h3>Points forts</h3><ul>${strengths.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <h3>Réserves / malus</h3><ul>${reserves.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)}
+function detail(id){let p=prod(id),u=unitsOf(id),ev=S.evaluations[id];
+ sheet(`<div class="row">${thumb(p)}<div><div class="muted">${esc(p.brand)} · ${esc(p.category)}</div><h2 style="margin:0">${esc(p.name)}</h2><span class="pill">${statusOf(id)}</span></div></div>
+ <p>${(p.expectedActions||[]).map(esc).join('<br>')}</p><p class="muted">${esc(p.frequencyLabel||'')} · ${esc(p.format||'')}</p>
+ <p><button class="primary" onclick="explain('${id}')">Potentiel ${scores(p).pot} — Comprendre cette note</button></p>
+ <h3>Mon expérience</h3><p>${ev?.score?ev.score+'/100':'— · Non évaluée'}</p>
+ <div class="row"><input id="expScore" type="number" min="0" max="100" placeholder="Ta note /100"><button onclick="saveExp('${id}')">Enregistrer</button></div>
+ <h3>Mes exemplaires (${u.length})</h3>${u.map(x=>`<div class="card"><b>${statusLabel(x.status)}</b> <span class="muted">${esc(x.shop||'')}</span>
+ <div class="row" style="flex-wrap:wrap">${x.status==='unopened'?`<button onclick="setUnit('${x.id}','open')">Mettre dans la routine</button>`:''}
+ ${x.status==='open'?`<button onclick="setUnit('${x.id}','soon_finished')">Bientôt terminé</button><button class="primary" onclick="finishFlow('${x.id}')">Marquer terminé</button>`:''}
+ ${x.status==='soon_finished'?`<button class="primary" onclick="finishFlow('${x.id}')">Marquer terminé</button>`:''}</div></div>`).join('')||'<p class="muted">Aucun exemplaire en stock.</p>'}
+ <p><button onclick="prepareLater('${id}')">Préparer pour plus tard</button> <button onclick="addUnit('${id}')">Ajouter un exemplaire en réserve</button></p>`)}
+function statusLabel(s){return{open:'Dans la routine',unopened:'En réserve',soon_finished:'Bientôt terminé',finished:'Terminé'}[s]||s}
+function saveExp(id){let v=+$('#expScore').value;if(!(v>=0&&v<=100))return toast('Note entre 0 et 100.');S.evaluations[id]={score:v,at:new Date().toISOString()};save();detail(id)}
+function addUnit(id){S.units.push({id:'u-'+Date.now(),productId:id,status:'unopened',openedOn:null,shop:''});save();render();detail(id);toast('Exemplaire ajouté en réserve.')}
+function setUnit(uid,st){let u=S.units.find(x=>x.id===uid);u.status=st;if(st==='open')u.openedOn=new Date().toISOString().slice(0,10);save();render();detail(u.productId)}
+function compatible(p){return S.products.filter(x=>x.id!==p.id&&(x.category===p.category||x.role===p.role)&&stockCount(x.id)>0)
+ .sort((a,b)=>scores(b).pot-scores(a).pot)}
+function prepareLater(id){let p=prod(id),c=compatible(p);
+ sheet(`<h2>Préparer pour plus tard</h2><p class="muted">Remplaçant présélectionné pour ${esc(p.name)}, parmi tes produits compatibles en stock.</p>
+ ${c.map(x=>card(x,`<button class="primary" onclick="S.replacementLinks['${id}']='${x.id}';save();toast('Remplaçant présélectionné.');closeSheet()">Choisir celui-ci</button>`)).join('')||'<p>MySkinK n’a rien de mieux à te proposer</p>'}`)}
+function finishFlow(uid){let u=S.units.find(x=>x.id===uid),p=prod(u.productId),c=compatible(p);
+ let preId=S.replacementLinks[p.id],pre=c.find(x=>x.id===preId)||c[0],alt=c.find(x=>x.id!==pre?.id);
+ sheet(`<h2>Marquer terminé</h2><p><b>${esc(p.brand)} ${esc(p.name)}</b></p>
+ ${pre?`<h3>Remplaçant présélectionné</h3>${card(pre,`<button class="primary" onclick="finishWith('${uid}','${pre.id}')">Utiliser ce remplaçant</button>`)}
+ ${alt?`<h3>Alternative de Tommy</h3>${card(alt,`<button onclick="finishWith('${uid}','${alt.id}')">Utiliser cette alternative</button>`)}`:'<p>MySkinK n’a rien de mieux à te proposer</p>'}
+ `:'<p>MySkinK n’a rien de mieux à te proposer</p>'}
+ <p><button onclick="prepareLater('${p.id}')">Préparer pour plus tard</button> <button onclick="finishWith('${uid}',null)">Terminer sans remplaçant</button></p>`)}
+function finishWith(uid,replId){let u=S.units.find(x=>x.id===uid);u.status='finished';
+ if(replId){let ru=S.units.find(x=>x.productId===replId&&x.status!=='finished');
+  if(ru){ru.status='open';ru.openedOn=new Date().toISOString().slice(0,10)}
+  for(let per of['morning','evening'])for(let r of S.routine[per])if(r.productId===u.productId){r.productId=replId;if(ru)r.unitId=ru.id}}
+ save();closeSheet();render();toast(replId?'Produit terminé, remplaçant dans ta routine.':'Produit marqué terminé.')}
+function backupDue(){let d=S.settings.lastBackupAt;return!d||(Date.now()-new Date(d))>30*864e5}
+function settings(){sheet(`<h2>Réglages</h2>
+ <p class="muted">Données 100 % locales sur ton téléphone. Aucun compte, aucun secret.</p>
+ <p><button class="primary" onclick="exportData()">Exporter ma sauvegarde JSON</button></p>
+ <label>Importer une sauvegarde (fusion, sans écraser tes choix)</label><input type="file" accept=".json,application/json" onchange="importData(this.files[0])">
+ <label>Catalogue mensuel GitHub (lecture seule)</label><input id="catUrl" placeholder="https://…/catalogue.json" value="${esc(S.settings.githubRepoUrl||'')}">
+ <p><button onclick="syncCatalog()">Synchroniser le catalogue</button></p>
+ <p class="muted">Dernière sauvegarde : ${S.settings.lastBackupAt?new Date(S.settings.lastBackupAt).toLocaleDateString('fr-FR'):'jamais'}${backupDue()?' · rappel : pense à exporter':''}</p>
+ <p class="muted">Version lot 1 · ${S.products.length} produits · ${S.units.length} exemplaires</p>`)}
+function exportData(){S.settings.lastBackupAt=new Date().toISOString();save();
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
+ a.download='myskink-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Sauvegarde exportée.')}
+async function importData(file){if(!file)return;try{let d=JSON.parse(await file.text());
+ // Fusion non destructive : l'existant local gagne, on ajoute seulement ce qui manque
+ for(let k of['products','units','wishes'])for(let x of d[k]||[])if(!S[k].some(y=>y.id===x.id))S[k].push(x);
+ for(let k in d.evaluations||{})if(!S.evaluations[k])S.evaluations[k]=d.evaluations[k];
+ save();closeSheet();render();toast('Import fusionné, aucun choix écrasé.')}catch(e){toast('Fichier illisible.')}}
+async function syncCatalog(){let url=$('#catUrl').value.trim();if(!url)return toast('Colle l’adresse du catalogue.');
+ try{let d=await(await fetch(url)).json();let list=d.products||d;let added=0;
+  for(let p of list){let ex=prod(p.id);if(ex)Object.assign(ex,p);else{S.products.push(p);added++}}
+  S.settings.githubRepoUrl=url;save();closeSheet();render();toast('Catalogue synchronisé, tes choix sont intacts.')}catch(e){toast('Catalogue injoignable pour le moment.')}}
+$('#settingsBtn').onclick=settings;
+async function init(){let catalog=await(await fetch('data.json')).json();
+ let local=null;try{local=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(local&&local.products){S=local;
+  // Catalogue embarqué plus récent : met à jour les fiches, jamais les choix personnels
+  for(let p of catalog.products){let ex=S.products.find(x=>x.id===p.id);if(ex)Object.assign(ex,p);else S.products.push(p)}
+ }else S=catalog;
+ save();render();
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+init().catch(()=>{$('#app').innerHTML='<p>Impossible de charger les données. Vérifie ta connexion puis rouvre MySkink.</p>'});
+</script></body></html>

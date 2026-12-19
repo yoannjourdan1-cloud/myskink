@@ -1,0 +1,2632 @@
+{
+ "activeTab": "home",
+ "dayPeriod": "morning",
+ "routineMode": "day",
+ "editorPeriod": "evening",
+ "productFilter": "all",
+ "categoryFilter": "all",
+ "purchaseMerchantFilter": "all",
+ "purchaseCategoryFilter": "all",
+ "selectedProductId": "prod-centella",
+ "compareState": {
+  "active": false,
+  "productAId": null,
+  "productBId": "",
+  "returnTab": "products"
+ },
+ "lastSyncedBatch": "lot1-2026-12-19",
+ "lastSyncAt": "2026-12-19T08:00:00Z",
+ "syncJournal": [
+  {
+   "batchId": "2026-12-myskink",
+   "date": "2026-12-19",
+   "status": "ok",
+   "summary": "Catalogue mensuel chargé (0 choix utilisateur écrasé)"
+  }
+ ],
+ "settings": {
+  "appearance": "light",
+  "githubRepoUrl": "",
+  "merchants": [
+   "YesStyle",
+   "Amazon.fr",
+   "Easypara",
+   "The Ordinary",
+   "Site officiel"
+  ],
+  "lastBackupAt": null,
+  "routineVersion": 3
+ },
+ "lastRestoreUndoSnapshot": null,
+ "profile": {
+  "skinType": "Mixte à sèche · zone T séborrhéique & joues/front qui tirent au réveil",
+  "phototype": "Fitzpatrick II probable",
+  "zones": [
+   "Front",
+   "Contour des yeux",
+   "Nez & ailes du nez",
+   "Joues & tempes",
+   "Lèvres & barbe (tondeuse)"
+  ],
+  "sensitivities": [
+   "Tiraillements au réveil avant nettoyage",
+   "Nez réactif, sébum & microkystes persistants",
+   "Joues très réactives au rasage (plaques rouges)",
+   "Réactivité vasculaire / érythrose légère & télangiectasies",
+   "Déclencheurs possibles : stress, fatigue, alimentation"
+  ],
+  "restrictions": [
+   "Sans parfum privilégié",
+   "Suivi dermato prévu (rien d’alarmant à ce stade)",
+   "Bonne tolérance aux actifs (Celimax sans picotement)",
+   "Passif : AHA 30% + BHA 2% 1x/sem. pendant 2 ans"
+  ],
+  "concerns": [
+   "Photoprotection (UV)",
+   "Sensibilité & rougeurs",
+   "Nez : sébum & microkystes",
+   "Taches & héliodermie",
+   "Ridules & déshydratation"
+  ],
+  "favoriteActives": [
+   {
+    "name": "Rétinal",
+    "source": "tommy"
+   },
+   {
+    "name": "Céramides",
+    "source": "tommy"
+   },
+   {
+    "name": "Acide azélaïque",
+    "source": "user"
+   }
+  ],
+  "validated": true
+ },
+ "products": [
+  {
+   "id": "prod-oil-skin1004",
+   "brand": "SKIN1004",
+   "name": "Madagascar Centella Light Cleansing Oil",
+   "category": "Nettoyant",
+   "format": "200 ml",
+   "role": "cleanser_oil",
+   "slot": "evening",
+   "frequencyLabel": "Tous les soirs",
+   "expectedActions": [
+    "Dissout le SPF et le sébum sans film gras",
+    "Apaise grâce à la Centella de Madagascar"
+   ],
+   "synergyTags": {
+    "role": "cleanser",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 86,
+    "formula": 89,
+    "tolerance": 92,
+    "reviews": 91,
+    "value": 87
+   },
+   "affinitySubs": {
+    "concerns": 80,
+    "skin": 92,
+    "routine": 94,
+    "preferences": 90
+   },
+   "reliabilitySubs": {
+    "inci": 95,
+    "sources": 84,
+    "dosage": 72,
+    "independence": 88,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "13,50 €",
+     "per100": "6,75 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "16,90 €",
+     "per100": "8,45 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "17,50 €",
+     "per100": "8,75 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-heimish",
+   "brand": "Heimish",
+   "name": "All Clean Green Foam pH 5.5",
+   "category": "Nettoyant",
+   "format": "150 g",
+   "role": "cleanser",
+   "slot": "both",
+   "frequencyLabel": "Tous les jours",
+   "expectedActions": [
+    "Nettoyage doux au pH physiologique (5.5)",
+    "Respecte les peaux sensibles sans tiraillement"
+   ],
+   "synergyTags": {
+    "role": "cleanser",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 84,
+    "formula": 88,
+    "tolerance": 93,
+    "reviews": 90,
+    "value": 88
+   },
+   "affinitySubs": {
+    "concerns": 78,
+    "skin": 92,
+    "routine": 92,
+    "preferences": 94
+   },
+   "reliabilitySubs": {
+    "inci": 94,
+    "sources": 82,
+    "dosage": 70,
+    "independence": 86,
+    "freshness": 89
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 86,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "9,80 €",
+     "per100": "6,53 € / 100 g",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "12,90 €",
+     "per100": "8,60 € / 100 g",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "11,50 €",
+     "per100": "7,67 € / 100 g",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-cosrx-peptide",
+   "brand": "COSRX",
+   "name": "The 6 Peptide Skin Booster",
+   "category": "Sérum",
+   "format": "150 ml",
+   "role": "peptide_serum",
+   "slot": "both",
+   "frequencyLabel": "Tous les jours",
+   "expectedActions": [
+    "Hydratation légère & fermeté (peptides + acide hyaluronique)",
+    "Améliore l’éclat et lisse le grain de peau"
+   ],
+   "synergyTags": {
+    "role": "peptides",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 72,
+    "formula": 78,
+    "tolerance": 90,
+    "reviews": 82,
+    "value": 84
+   },
+   "affinitySubs": {
+    "concerns": 74,
+    "skin": 84,
+    "routine": 84,
+    "preferences": 82
+   },
+   "reliabilitySubs": {
+    "inci": 92,
+    "sources": 58,
+    "dosage": 52,
+    "independence": 58,
+    "freshness": 80
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 64,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "17,90 €",
+     "per100": "11,93 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "21,50 €",
+     "per100": "14,33 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "22,90 €",
+     "per100": "15,27 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "23,00 €",
+     "per100": "15,33 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-aestura",
+   "brand": "AESTURA",
+   "name": "Atobarrier365 Hydro Essence",
+   "category": "Toner",
+   "format": "200 ml",
+   "role": "toner",
+   "slot": "both",
+   "frequencyLabel": "Tous les jours",
+   "expectedActions": [
+    "Recharge la barrière d’hydratation (céramides)",
+    "Apaise les peaux déshydratées et sensibles"
+   ],
+   "synergyTags": {
+    "role": "hydrating_toner",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 84,
+    "formula": 89,
+    "tolerance": 93,
+    "reviews": 88,
+    "value": 80
+   },
+   "affinitySubs": {
+    "concerns": 84,
+    "skin": 92,
+    "routine": 90,
+    "preferences": 88
+   },
+   "reliabilitySubs": {
+    "inci": 94,
+    "sources": 82,
+    "dosage": 72,
+    "independence": 80,
+    "freshness": 88
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 84,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "22,40 €",
+     "per100": "11,20 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "26,00 €",
+     "per100": "13,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-to-niacinamide",
+   "brand": "The Ordinary",
+   "name": "Niacinamide 10% + Zinc 1%",
+   "category": "Sérum",
+   "format": "30 ml",
+   "role": "soothing_serum",
+   "slot": "morning",
+   "frequencyLabel": "Tous les matins",
+   "expectedActions": [
+    "Régule le sébum et resserre l’apparence des pores",
+    "Aide à lisser les imperfections"
+   ],
+   "synergyTags": {
+    "role": "brightening",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 72,
+    "formula": 66,
+    "tolerance": 54,
+    "reviews": 76,
+    "value": 92
+   },
+   "affinitySubs": {
+    "concerns": 68,
+    "skin": 56,
+    "routine": 70,
+    "preferences": 78
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 82,
+    "dosage": 88,
+    "independence": 80,
+    "freshness": 86
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "7,90 €",
+     "per100": "26,33 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "6,90 €",
+     "per100": "23,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "The Ordinary": {
+     "price": "6,50 €",
+     "per100": "21,67 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "6,50 €",
+     "per100": "21,67 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-retinal",
+   "brand": "Celimax",
+   "name": "The Vita-A Retinal Shot",
+   "category": "Sérum",
+   "format": "15 ml",
+   "role": "retinoid",
+   "slot": "evening",
+   "frequencyLabel": "3x / semaine",
+   "expectedActions": [
+    "Rétinal 0,1 % + Matrixyl 3 % : fermeté & ridules",
+    "Affine et lisse le grain de peau"
+   ],
+   "synergyTags": {
+    "role": "retinoid",
+    "avoid": [
+     "retinoid",
+     "strong_acids"
+    ]
+   },
+   "qualitySubs": {
+    "efficacy": 82,
+    "formula": 78,
+    "tolerance": 66,
+    "reviews": 76,
+    "value": 78
+   },
+   "affinitySubs": {
+    "concerns": 86,
+    "skin": 70,
+    "routine": 74,
+    "preferences": 76
+   },
+   "reliabilitySubs": {
+    "inci": 90,
+    "sources": 62,
+    "dosage": 68,
+    "independence": 58,
+    "freshness": 84
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 70,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "19,20 €",
+     "per100": "128,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "24,00 €",
+     "per100": "160,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-cream-soonjung",
+   "brand": "Etude",
+   "name": "SoonJung 2x Barrier Intensive Cream",
+   "category": "Crème",
+   "format": "60 ml",
+   "role": "moisturizer",
+   "slot": "both",
+   "frequencyLabel": "Tous les jours",
+   "expectedActions": [
+    "Renforce la barrière cutanée",
+    "Réduit les sensations d’inconfort"
+   ],
+   "synergyTags": {
+    "role": "barrier_cream",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 85,
+    "formula": 89,
+    "tolerance": 95,
+    "reviews": 91,
+    "value": 87
+   },
+   "affinitySubs": {
+    "concerns": 84,
+    "skin": 93,
+    "routine": 90,
+    "preferences": 94
+   },
+   "reliabilitySubs": {
+    "inci": 95,
+    "sources": 82,
+    "dosage": 74,
+    "independence": 86,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 86,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "12,60 €",
+     "per100": "21,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "16,80 €",
+     "per100": "28,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-spf",
+   "brand": "Beauty of Joseon",
+   "name": "Relief Sun Aqua-Fresh : Rice + B5",
+   "category": "Solaire",
+   "format": "50 ml",
+   "role": "sunscreen",
+   "slot": "morning",
+   "frequencyLabel": "Tous les jours",
+   "expectedActions": [
+    "Protection UV SPF50+ PA++++ quotidienne",
+    "Texture fluide légère hydratante (riz + B5)"
+   ],
+   "synergyTags": {
+    "role": "sunscreen",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 92,
+    "formula": 90,
+    "tolerance": 91,
+    "reviews": 94,
+    "value": 89
+   },
+   "affinitySubs": {
+    "concerns": 88,
+    "skin": 93,
+    "routine": 95,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 90,
+    "dosage": 82,
+    "independence": 86,
+    "freshness": 93
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 90,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "11,90 €",
+     "per100": "23,80 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "15,90 €",
+     "per100": "31,80 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "16,50 €",
+     "per100": "33,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "15,00 €",
+     "per100": "30,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-laneige-lip",
+   "brand": "LANEIGE",
+   "name": "Lip Sleeping Mask EX (Berry)",
+   "category": "Yeux & Lèvres",
+   "format": "3 g",
+   "role": "lip_care",
+   "slot": "evening",
+   "frequencyLabel": "Tous les soirs",
+   "expectedActions": [
+    "Nourrit et répare les lèvres pendant la nuit",
+    "Prévient la sécheresse et les gerçures"
+   ],
+   "synergyTags": {
+    "role": "barrier_care",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 64,
+    "formula": 60,
+    "tolerance": 68,
+    "reviews": 80,
+    "value": 52
+   },
+   "affinitySubs": {
+    "concerns": 62,
+    "skin": 66,
+    "routine": 70,
+    "preferences": 54
+   },
+   "reliabilitySubs": {
+    "inci": 88,
+    "sources": 58,
+    "dosage": 52,
+    "independence": 56,
+    "freshness": 80
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 90,
+    "reliability": 62,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "14,90 €",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "24,00 €",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-cream-purito",
+   "brand": "Purito",
+   "name": "Oat-in Calming Gel Cream",
+   "category": "Crème",
+   "format": "100 ml",
+   "role": "moisturizer",
+   "slot": "both",
+   "frequencyLabel": "En cache",
+   "expectedActions": [
+    "Hydratation légère apaisante",
+    "Confort peaux sensibles"
+   ],
+   "synergyTags": {
+    "role": "barrier_cream",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 83,
+    "formula": 88,
+    "tolerance": 93,
+    "reviews": 89,
+    "value": 90
+   },
+   "affinitySubs": {
+    "concerns": 80,
+    "skin": 91,
+    "routine": 88,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 94,
+    "sources": 78,
+    "dosage": 72,
+    "independence": 84,
+    "freshness": 88
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 84,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "13,90 €",
+     "per100": "13,90 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "17,50 €",
+     "per100": "17,50 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "16,00 €",
+     "per100": "16,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-glow",
+   "brand": "Beauty of Joseon",
+   "name": "Glow Serum",
+   "category": "Sérum",
+   "format": "30 ml",
+   "role": "soothing_serum",
+   "slot": "evening",
+   "frequencyLabel": "En cache",
+   "expectedActions": [
+    "Éclat du teint",
+    "Confort & hydratation"
+   ],
+   "synergyTags": {
+    "role": "brightening",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 86,
+    "formula": 85,
+    "tolerance": 84,
+    "reviews": 88,
+    "value": 82
+   },
+   "affinitySubs": {
+    "concerns": 84,
+    "skin": 82,
+    "routine": 78,
+    "preferences": 85
+   },
+   "reliabilitySubs": {
+    "inci": 90,
+    "sources": 76,
+    "dosage": 65,
+    "independence": 80,
+    "freshness": 85
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 80,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "10,95 €",
+     "per100": "36,50 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "14,20 €",
+     "per100": "47,33 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-kiso-azelaic",
+   "brand": "KISO Care",
+   "name": "No.053 Azelaic Topical Acid Serum",
+   "category": "Sérum",
+   "format": "30 ml",
+   "role": "soothing_serum",
+   "slot": "evening",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Unifie le teint & réduit les rougeurs (composant chouchou)",
+    "Cible les imperfections/microkystes du nez en douceur"
+   ],
+   "synergyTags": {
+    "role": "brightening",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 74,
+    "formula": 70,
+    "tolerance": 74,
+    "reviews": 64,
+    "value": 78
+   },
+   "affinitySubs": {
+    "concerns": 86,
+    "skin": 78,
+    "routine": 80,
+    "preferences": 76
+   },
+   "reliabilitySubs": {
+    "inci": 72,
+    "sources": 48,
+    "dosage": 52,
+    "independence": 50,
+    "freshness": 70
+   },
+   "coverage": {
+    "quality": 80,
+    "affinity": 80,
+    "reliability": 55,
+    "verifiedInci": false
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-cosrx-retinol-03",
+   "brand": "COSRX",
+   "name": "The Retinol 0.3 Cream",
+   "category": "Sérum",
+   "format": "20 ml",
+   "role": "retinoid",
+   "slot": "evening",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Rétinol 0,3 % : fermeté & ridules",
+    "Vitamine E + panthénol apaisants"
+   ],
+   "synergyTags": {
+    "role": "retinoid",
+    "avoid": [
+     "retinoid",
+     "strong_acids"
+    ]
+   },
+   "qualitySubs": {
+    "efficacy": 82,
+    "formula": 78,
+    "tolerance": 66,
+    "reviews": 78,
+    "value": 76
+   },
+   "affinitySubs": {
+    "concerns": 84,
+    "skin": 68,
+    "routine": 74,
+    "preferences": 78
+   },
+   "reliabilitySubs": {
+    "inci": 92,
+    "sources": 72,
+    "dosage": 82,
+    "independence": 72,
+    "freshness": 84
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 80,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "18,90 €",
+     "per100": "94,50 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "23,00 €",
+     "per100": "115,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-to-aha-bha",
+   "brand": "The Ordinary",
+   "name": "AHA 30% + BHA 2% Peeling Solution",
+   "category": "Exfoliant",
+   "format": "30 ml",
+   "role": "exfoliant",
+   "slot": "evening",
+   "frequencyLabel": "En réserve (hebdo max)",
+   "expectedActions": [
+    "Exfoliation chimique intensive 10 min",
+    "Affine le grain de peau (ne pas cumuler avec rétinoïde)"
+   ],
+   "synergyTags": {
+    "role": "strong_acids",
+    "avoid": [
+     "retinoid",
+     "strong_acids"
+    ]
+   },
+   "qualitySubs": {
+    "efficacy": 78,
+    "formula": 64,
+    "tolerance": 34,
+    "reviews": 72,
+    "value": 90
+   },
+   "affinitySubs": {
+    "concerns": 60,
+    "skin": 38,
+    "routine": 32,
+    "preferences": 60
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 84,
+    "dosage": 90,
+    "independence": 82,
+    "freshness": 88
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 90,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "9,90 €",
+     "per100": "33,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "The Ordinary": {
+     "price": "9,90 €",
+     "per100": "33,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "9,90 €",
+     "per100": "33,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-ksecret-retinal",
+   "brand": "K-SECRET",
+   "name": "SEOUL 1988 Serum : Retinal Liposome 2% + Black Ginseng",
+   "category": "Sérum",
+   "format": "30 ml",
+   "role": "retinoid",
+   "slot": "evening",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Rétinal liposome + ginseng noir : anti-âge",
+    "Améliore élasticité et grain de peau"
+   ],
+   "synergyTags": {
+    "role": "retinoid",
+    "avoid": [
+     "retinoid",
+     "strong_acids"
+    ]
+   },
+   "qualitySubs": {
+    "efficacy": 80,
+    "formula": 76,
+    "tolerance": 68,
+    "reviews": 74,
+    "value": 78
+   },
+   "affinitySubs": {
+    "concerns": 84,
+    "skin": 70,
+    "routine": 74,
+    "preferences": 76
+   },
+   "reliabilitySubs": {
+    "inci": 88,
+    "sources": 58,
+    "dosage": 55,
+    "independence": 56,
+    "freshness": 82
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 64,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "17,50 €",
+     "per100": "58,33 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-to-nmf",
+   "brand": "The Ordinary",
+   "name": "Natural Moisturizing Factors + HA",
+   "category": "Crème",
+   "format": "100 ml",
+   "role": "moisturizer",
+   "slot": "both",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Hydratation de surface sans film gras",
+    "Soutient la barrière cutanée"
+   ],
+   "synergyTags": {
+    "role": "barrier_cream",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 82,
+    "formula": 86,
+    "tolerance": 92,
+    "reviews": 87,
+    "value": 94
+   },
+   "affinitySubs": {
+    "concerns": 80,
+    "skin": 90,
+    "routine": 88,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 84,
+    "dosage": 78,
+    "independence": 86,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "13,50 €",
+     "per100": "13,50 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "The Ordinary": {
+     "price": "13,00 €",
+     "per100": "13,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "13,00 €",
+     "per100": "13,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-isntree-ha-essence",
+   "brand": "Isntree",
+   "name": "Hyaluronic Acid Water Essence",
+   "category": "Toner",
+   "format": "50 ml",
+   "role": "toner",
+   "slot": "both",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "8 types d’acide hyaluronique : repulpe",
+    "Fini non collant, hydratation profonde"
+   ],
+   "synergyTags": {
+    "role": "hydrating_toner",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 85,
+    "formula": 88,
+    "tolerance": 93,
+    "reviews": 89,
+    "value": 84
+   },
+   "affinitySubs": {
+    "concerns": 84,
+    "skin": 92,
+    "routine": 90,
+    "preferences": 90
+   },
+   "reliabilitySubs": {
+    "inci": 94,
+    "sources": 80,
+    "dosage": 74,
+    "independence": 84,
+    "freshness": 88
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 86,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "14,90 €",
+     "per100": "29,80 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-to-soothing-barrier",
+   "brand": "The Ordinary",
+   "name": "Soothing & Barrier Support Serum",
+   "category": "Sérum",
+   "format": "15 ml",
+   "role": "soothing_serum",
+   "slot": "both",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Réparation épidermique (vitamine B12, céramides)",
+    "Apaise rapidement les rougeurs"
+   ],
+   "synergyTags": {
+    "role": "barrier_care",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 86,
+    "formula": 88,
+    "tolerance": 92,
+    "reviews": 88,
+    "value": 84
+   },
+   "affinitySubs": {
+    "concerns": 88,
+    "skin": 92,
+    "routine": 94,
+    "preferences": 90
+   },
+   "reliabilitySubs": {
+    "inci": 95,
+    "sources": 84,
+    "dosage": 78,
+    "independence": 85,
+    "freshness": 91
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "20,90 €",
+     "per100": "69,67 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "The Ordinary": {
+     "price": "20,90 €",
+     "per100": "69,67 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "20,90 €",
+     "per100": "69,67 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-to-copper-peptides",
+   "brand": "The Ordinary",
+   "name": "Multi-Peptide + Copper Peptides 1% Serum",
+   "category": "Sérum",
+   "format": "30 ml",
+   "role": "peptide_serum",
+   "slot": "morning",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Peptides de cuivre : fermeté & anti-âge avancé",
+    "Soutient l’élasticité et la texture"
+   ],
+   "synergyTags": {
+    "role": "peptides",
+    "avoid": [
+     "strong_acids"
+    ]
+   },
+   "qualitySubs": {
+    "efficacy": 89,
+    "formula": 88,
+    "tolerance": 82,
+    "reviews": 90,
+    "value": 82
+   },
+   "affinitySubs": {
+    "concerns": 92,
+    "skin": 84,
+    "routine": 86,
+    "preferences": 86
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 86,
+    "dosage": 82,
+    "independence": 85,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "33,50 €",
+     "per100": "111,67 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "The Ordinary": {
+     "price": "33,50 €",
+     "per100": "111,67 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "33,50 €",
+     "per100": "111,67 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-avene-cicalfate",
+   "brand": "Avène",
+   "name": "Cicalfate+ Crème réparatrice protectrice",
+   "category": "Crème",
+   "format": "40 ml",
+   "role": "moisturizer",
+   "slot": "evening",
+   "frequencyLabel": "En réserve (SOS)",
+   "expectedActions": [
+    "Répare et protège les zones irritées",
+    "Effet pansement barrière immédiat"
+   ],
+   "synergyTags": {
+    "role": "barrier_cream",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 90,
+    "formula": 88,
+    "tolerance": 96,
+    "reviews": 94,
+    "value": 90
+   },
+   "affinitySubs": {
+    "concerns": 86,
+    "skin": 95,
+    "routine": 92,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 88,
+    "dosage": 78,
+    "independence": 86,
+    "freshness": 92
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "9,90 €",
+     "per100": "24,75 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "8,50 €",
+     "per100": "21,25 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "10,90 €",
+     "per100": "27,25 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-haruharu-essence",
+   "brand": "Haruharu Wonder",
+   "name": "Black Rice Probiotics Barrier Essence",
+   "category": "Toner",
+   "format": "30 ml",
+   "role": "toner",
+   "slot": "both",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Riz noir fermenté & probiotiques : barrière",
+    "Texture laiteuse nourrissante"
+   ],
+   "synergyTags": {
+    "role": "hydrating_toner",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 86,
+    "formula": 90,
+    "tolerance": 93,
+    "reviews": 90,
+    "value": 86
+   },
+   "affinitySubs": {
+    "concerns": 84,
+    "skin": 92,
+    "routine": 92,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 94,
+    "sources": 80,
+    "dosage": 74,
+    "independence": 84,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 86,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "13,20 €",
+     "per100": "44,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-ilso-sebum",
+   "brand": "ilso",
+   "name": "Super Melting Sebum Softener",
+   "category": "Nettoyant",
+   "format": "150 ml",
+   "role": "cleanser_prep",
+   "slot": "evening",
+   "frequencyLabel": "En réserve (ciblé)",
+   "expectedActions": [
+    "Ramollit le sébum et les points noirs (zone T)",
+    "Action douce sans arrachage"
+   ],
+   "synergyTags": {
+    "role": "cleanser",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 62,
+    "formula": 66,
+    "tolerance": 70,
+    "reviews": 68,
+    "value": 64
+   },
+   "affinitySubs": {
+    "concerns": 60,
+    "skin": 66,
+    "routine": 68,
+    "preferences": 68
+   },
+   "reliabilitySubs": {
+    "inci": 84,
+    "sources": 52,
+    "dosage": 50,
+    "independence": 54,
+    "freshness": 78
+   },
+   "coverage": {
+    "quality": 90,
+    "affinity": 85,
+    "reliability": 58,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "15,90 €",
+     "per100": "10,60 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-to-squalane-cleanser",
+   "brand": "The Ordinary",
+   "name": "Squalane Cleanser",
+   "category": "Nettoyant",
+   "format": "50 ml",
+   "role": "cleanser_oil",
+   "slot": "evening",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Baume nettoyant doux au squalane",
+    "Dissout le SPF sans dessécher"
+   ],
+   "synergyTags": {
+    "role": "cleanser",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 82,
+    "formula": 88,
+    "tolerance": 92,
+    "reviews": 86,
+    "value": 88
+   },
+   "affinitySubs": {
+    "concerns": 78,
+    "skin": 90,
+    "routine": 90,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 84,
+    "dosage": 74,
+    "independence": 86,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "9,80 €",
+     "per100": "19,60 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "The Ordinary": {
+     "price": "9,80 €",
+     "per100": "19,60 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "9,80 €",
+     "per100": "19,60 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-cerave-pm",
+   "brand": "CeraVe",
+   "name": "Crème Hydratante Visage PM",
+   "category": "Crème",
+   "format": "52 ml",
+   "role": "moisturizer",
+   "slot": "evening",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "3 céramides essentiels + niacinamide",
+    "Sans parfum, non comédogène"
+   ],
+   "synergyTags": {
+    "role": "barrier_cream",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 85,
+    "formula": 89,
+    "tolerance": 94,
+    "reviews": 92,
+    "value": 90
+   },
+   "affinitySubs": {
+    "concerns": 84,
+    "skin": 93,
+    "routine": 92,
+    "preferences": 94
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 88,
+    "dosage": 76,
+    "independence": 86,
+    "freshness": 91
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "13,90 €",
+     "per100": "26,73 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "12,90 €",
+     "per100": "24,81 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-skin1004-sun-serum",
+   "brand": "SKIN1004",
+   "name": "Hyalu-Cica Water-Fit Sun Serum SPF50+ PA++++",
+   "category": "Solaire",
+   "format": "50 ml",
+   "role": "sunscreen",
+   "slot": "morning",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Haute protection UV au fini sérum léger",
+    "Hydratant & apaisant (Centella + AH)"
+   ],
+   "synergyTags": {
+    "role": "sunscreen",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 91,
+    "formula": 90,
+    "tolerance": 92,
+    "reviews": 94,
+    "value": 89
+   },
+   "affinitySubs": {
+    "concerns": 88,
+    "skin": 93,
+    "routine": 95,
+    "preferences": 93
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 88,
+    "dosage": 82,
+    "independence": 86,
+    "freshness": 92
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 90,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "11,50 €",
+     "per100": "23,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-isntree-ultra-ha",
+   "brand": "Isntree",
+   "name": "Ultra-Low Molecular Hyaluronic Acid Serum",
+   "category": "Sérum",
+   "format": "50 ml",
+   "role": "soothing_serum",
+   "slot": "both",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "14 couches d’hydratation (bas poids moléculaire)",
+    "Absorption rapide et apaisante"
+   ],
+   "synergyTags": {
+    "role": "hydrating_toner",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 84,
+    "formula": 88,
+    "tolerance": 93,
+    "reviews": 88,
+    "value": 86
+   },
+   "affinitySubs": {
+    "concerns": 82,
+    "skin": 92,
+    "routine": 90,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 94,
+    "sources": 80,
+    "dosage": 74,
+    "independence": 84,
+    "freshness": 89
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 86,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "14,50 €",
+     "per100": "29,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-marymay-eye",
+   "brand": "Mary & May",
+   "name": "Tranexamic Acid + Glutathione Eye Cream",
+   "category": "Yeux & Lèvres",
+   "format": "12 g",
+   "role": "eye_care",
+   "slot": "both",
+   "frequencyLabel": "En réserve",
+   "expectedActions": [
+    "Acide tranexamique + glutathion : cernes & éclat",
+    "Unifie et hydrate le contour des yeux"
+   ],
+   "synergyTags": {
+    "role": "brightening",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 84,
+    "formula": 86,
+    "tolerance": 88,
+    "reviews": 89,
+    "value": 90
+   },
+   "affinitySubs": {
+    "concerns": 85,
+    "skin": 88,
+    "routine": 90,
+    "preferences": 88
+   },
+   "reliabilitySubs": {
+    "inci": 94,
+    "sources": 80,
+    "dosage": 76,
+    "independence": 82,
+    "freshness": 89
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 95,
+    "reliability": 86,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "8,90 €",
+     "per100": "74,17 € / 100 g",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    }
+   }
+  },
+  {
+   "id": "prod-pc-azelaic",
+   "brand": "Paula's Choice",
+   "name": "10% Azelaic Acid Booster",
+   "category": "Sérum",
+   "format": "30 ml",
+   "role": "soothing_serum",
+   "slot": "both",
+   "frequencyLabel": "Nouvelle piste (hors stock)",
+   "expectedActions": [
+    "Acide azélaïque 10 % + réglisse : rougeurs & taches",
+    "Aide sur les microkystes du nez (0,5 % BHA doux)"
+   ],
+   "synergyTags": {
+    "role": "brightening",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 90,
+    "formula": 90,
+    "tolerance": 86,
+    "reviews": 92,
+    "value": 78
+   },
+   "affinitySubs": {
+    "concerns": 94,
+    "skin": 88,
+    "routine": 88,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 88,
+    "dosage": 90,
+    "independence": 86,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 90,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "39,00 €",
+     "per100": "130,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "39,00 €",
+     "per100": "130,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-gg-apad",
+   "brand": "Geek & Gorgeous",
+   "name": "aPAD (20% Azeclair)",
+   "category": "Sérum",
+   "format": "30 ml",
+   "role": "soothing_serum",
+   "slot": "both",
+   "frequencyLabel": "Nouvelle piste (hors stock)",
+   "expectedActions": [
+    "Dérivé d’acide azélaïque très doux (peau réactive)",
+    "Régule le sébum du nez et calme les rougeurs"
+   ],
+   "synergyTags": {
+    "role": "brightening",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 84,
+    "formula": 90,
+    "tolerance": 94,
+    "reviews": 90,
+    "value": 94
+   },
+   "affinitySubs": {
+    "concerns": 90,
+    "skin": 94,
+    "routine": 92,
+    "preferences": 94
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 84,
+    "dosage": 88,
+    "independence": 86,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Site officiel": {
+     "price": "13,50 €",
+     "per100": "45,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  },
+  {
+   "id": "prod-lrp-cicaplast",
+   "brand": "La Roche-Posay",
+   "name": "Cicaplast Baume B5+",
+   "category": "Crème",
+   "format": "40 ml",
+   "role": "moisturizer",
+   "slot": "evening",
+   "frequencyLabel": "Nouvelle piste (hors stock)",
+   "expectedActions": [
+    "Panthénol 5 % + madécassoside : répare la barrière",
+    "Idéal sur les joues qui tirent ou réagissent"
+   ],
+   "synergyTags": {
+    "role": "barrier_cream",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 90,
+    "formula": 88,
+    "tolerance": 95,
+    "reviews": 94,
+    "value": 92
+   },
+   "affinitySubs": {
+    "concerns": 88,
+    "skin": 94,
+    "routine": 92,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 96,
+    "sources": 90,
+    "dosage": 82,
+    "independence": 88,
+    "freshness": 92
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 90,
+    "verifiedInci": true
+   },
+   "prices": {
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-19",
+     "status": "verify"
+    },
+    "Amazon.fr": {
+     "price": "10,50 €",
+     "per100": "26,25 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Easypara": {
+     "price": "9,20 €",
+     "per100": "23,00 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    },
+    "Site officiel": {
+     "price": "11,90 €",
+     "per100": "29,75 € / 100 ml",
+     "checkedAt": "2026-12-19",
+     "status": "ok"
+    }
+   }
+  }
+ ],
+ "units": [
+  {
+   "id": "u-oil-1",
+   "productId": "prod-oil-skin1004",
+   "status": "open",
+   "openedOn": "2026-11-01",
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-oil-res",
+   "productId": "prod-oil-skin1004",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-heimish-1",
+   "productId": "prod-heimish",
+   "status": "open",
+   "openedOn": "2026-11-01",
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-cosrx-1",
+   "productId": "prod-cosrx-peptide",
+   "status": "open",
+   "openedOn": "2026-11-10",
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-aestura-1",
+   "productId": "prod-aestura",
+   "status": "open",
+   "openedOn": "2026-11-12",
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-to-1",
+   "productId": "prod-to-niacinamide",
+   "status": "open",
+   "openedOn": "2026-11-15",
+   "shop": "Easypara"
+  },
+  {
+   "id": "u-retinal-1",
+   "productId": "prod-retinal",
+   "status": "open",
+   "openedOn": "2026-11-28",
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-soonjung-1",
+   "productId": "prod-cream-soonjung",
+   "status": "open",
+   "openedOn": "2026-11-20",
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-spf-1",
+   "productId": "prod-spf",
+   "status": "open",
+   "openedOn": "2026-12-01",
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-laneige-1",
+   "productId": "prod-laneige-lip",
+   "status": "open",
+   "openedOn": "2026-11-25",
+   "shop": "Amazon.fr"
+  },
+  {
+   "id": "u-res-kiso",
+   "productId": "prod-kiso-azelaic",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-res-cosrx-ret",
+   "productId": "prod-cosrx-retinol-03",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-res-to-aha",
+   "productId": "prod-to-aha-bha",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "Easypara"
+  },
+  {
+   "id": "u-res-ksecret",
+   "productId": "prod-ksecret-retinal",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-res-to-nmf",
+   "productId": "prod-to-nmf",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "Easypara"
+  },
+  {
+   "id": "u-res-isntree-ha",
+   "productId": "prod-isntree-ha-essence",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-res-to-sooth",
+   "productId": "prod-to-soothing-barrier",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "Easypara"
+  },
+  {
+   "id": "u-res-to-cop",
+   "productId": "prod-to-copper-peptides",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "Easypara"
+  },
+  {
+   "id": "u-res-avene",
+   "productId": "prod-avene-cicalfate",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "Easypara"
+  },
+  {
+   "id": "u-res-haruharu",
+   "productId": "prod-haruharu-essence",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-res-ilso",
+   "productId": "prod-ilso-sebum",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-res-to-sq",
+   "productId": "prod-to-squalane-cleanser",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "Easypara"
+  },
+  {
+   "id": "u-res-cerave",
+   "productId": "prod-cerave-pm",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "Easypara"
+  },
+  {
+   "id": "u-res-skin1004-sun",
+   "productId": "prod-skin1004-sun-serum",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-res-isntree-ultra",
+   "productId": "prod-isntree-ultra-ha",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  },
+  {
+   "id": "u-res-marymay",
+   "productId": "prod-marymay-eye",
+   "status": "unopened",
+   "openedOn": null,
+   "shop": "YesStyle"
+  }
+ ],
+ "replacementLinks": {},
+ "evaluations": {},
+ "routine": {
+  "morning": [
+   {
+    "unitId": "u-heimish-1",
+    "productId": "prod-heimish",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 1,
+    "hiddenInDayWeek": true
+   },
+   {
+    "unitId": "u-cosrx-1",
+    "productId": "prod-cosrx-peptide",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 2,
+    "hiddenInDayWeek": false
+   },
+   {
+    "unitId": "u-aestura-1",
+    "productId": "prod-aestura",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 3,
+    "hiddenInDayWeek": false
+   },
+   {
+    "unitId": "u-to-1",
+    "productId": "prod-to-niacinamide",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 4,
+    "hiddenInDayWeek": false
+   },
+   {
+    "unitId": "u-soonjung-1",
+    "productId": "prod-cream-soonjung",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 5,
+    "hiddenInDayWeek": false
+   },
+   {
+    "unitId": "u-spf-1",
+    "productId": "prod-spf",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 6,
+    "hiddenInDayWeek": false
+   }
+  ],
+  "evening": [
+   {
+    "unitId": "u-oil-1",
+    "productId": "prod-oil-skin1004",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 1,
+    "hiddenInDayWeek": true
+   },
+   {
+    "unitId": "u-heimish-1",
+    "productId": "prod-heimish",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 2,
+    "hiddenInDayWeek": true
+   },
+   {
+    "unitId": "u-cosrx-1",
+    "productId": "prod-cosrx-peptide",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 3,
+    "hiddenInDayWeek": false
+   },
+   {
+    "unitId": "u-aestura-1",
+    "productId": "prod-aestura",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 4,
+    "hiddenInDayWeek": false
+   },
+   {
+    "unitId": "u-retinal-1",
+    "productId": "prod-retinal",
+    "days": [
+     1,
+     4,
+     6
+    ],
+    "order": 5,
+    "hiddenInDayWeek": false
+   },
+   {
+    "unitId": "u-soonjung-1",
+    "productId": "prod-cream-soonjung",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 6,
+    "hiddenInDayWeek": false
+   },
+   {
+    "unitId": "u-laneige-1",
+    "productId": "prod-laneige-lip",
+    "days": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "order": 7,
+    "hiddenInDayWeek": false
+   }
+  ]
+ },
+ "routineDraft": null,
+ "wishes": [
+  {
+   "id": "w-1",
+   "productId": "prod-glow",
+   "note": "À garder en tête si besoin d’éclat",
+   "addedOn": "2026-12-02"
+  }
+ ],
+ "tombstones": []
+}
