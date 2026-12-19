@@ -65,6 +65,7 @@ function render(){nav();let el=$('#app');
  if(tab==='home'){let open=S.units.filter(u=>u.status==='open').length,res=S.units.filter(u=>u.status==='unopened').length;
   el.innerHTML=`<img class="logo" src="logo.jpg" alt="Logo MySkink"><h2>${period==='morning'?'Ta routine du matin':'Ta routine du soir'}</h2>
   <div class="row"><button class="grow ${period==='morning'?'primary':''}" onclick="period='morning';render()">☀️ Matin</button><button class="grow ${period==='evening'?'primary':''}" onclick="period='evening';render()">🌙 Soir</button></div>
+  ${replacementsSection()}
   ${routineList(period).map(p=>card(p)).join('')}
   <div class="grid"><div class="card"><div class="big">${open}</div>dans la routine</div><div class="card"><div class="big">${res}</div>en réserve</div></div>
   ${backupDue()?`<div class="card"><b>💾 Pense à ta sauvegarde</b><p class="muted">Exporte tes données depuis Réglages pour les garder en sécurité.</p></div>`:''}`}
@@ -124,18 +125,87 @@ function statusLabel(s){return{open:'Dans la routine',unopened:'En réserve',soo
 function saveExp(id){let v=+$('#expScore').value;if(!(v>=0&&v<=100))return toast('Note entre 0 et 100.');S.evaluations[id]={score:v,at:new Date().toISOString()};save();detail(id)}
 function addUnit(id){S.units.push({id:'u-'+Date.now(),productId:id,status:'unopened',openedOn:null,shop:''});save();render();detail(id);toast('Exemplaire ajouté en réserve.')}
 function setUnit(uid,st){let u=S.units.find(x=>x.id===uid);u.status=st;if(st==='open')u.openedOn=new Date().toISOString().slice(0,10);save();render();detail(u.productId)}
+
+function routineProducts(){let ids=new Set();for(let per of['morning','evening'])for(let r of S.routine[per]||[])ids.add(r.productId);return[...ids].map(prod).filter(Boolean)}
+function synergyRole(x){return x.synergyTags?.role||x.role||''}
+function compatibleWithRoutine(cand,source){let cr=synergyRole(cand),cavoid=cand.synergyTags?.avoid||[];
+ for(let r of routineProducts()){if(r.id===source.id||r.id===cand.id)continue;
+  if(cavoid.includes(synergyRole(r)))return false;
+  if((r.synergyTags?.avoid||[]).includes(cr))return false}
+ return true}
+function concernHits(cand){let txt=(cand.brand+' '+cand.name+' '+(cand.expectedActions||[]).join(' ')+' '+(cand.explanation?.whySelected||'')).toLowerCase();
+ let groups=[['sébum et microkystes du nez',['sébum','microkyste','pores','imperfection','points noirs']],
+ ['rougeurs et sensibilité',['rougeur','apaise','apaisant','sensible','érythrose','calme']],
+ ['taches et éclat du teint',['tache','éclat','unifie','teint','lentigo','pigment']],
+ ['ridules et fermeté',['ridule','fermeté','élasticité','anti-âge','lisse']],
+ ['hydratation et barrière cutanée',['hydrat','barrière','céramide','tiraillement','déshydrat','repulpe']]];
+ return groups.filter(g=>g[1].some(k=>txt.includes(k))).map(g=>g[0])}
+function replacementCandidates(p){
+ let slotOk=x=>!p.slot||!x.slot||p.slot==='both'||x.slot==='both'||x.slot===p.slot;
+ return S.products.filter(x=>x.id!==p.id&&x.category===p.category&&slotOk(x)&&compatibleWithRoutine(x,p)&&!unitsOf(x.id).some(u=>u.status==='open'||u.status==='soon_finished'))
+  .map(x=>{let inStock=unitsOf(x.id).some(u=>u.status==='unopened');
+   let reserve=unitsOf(x.id).filter(u=>u.status==='unopened').length;
+   let hits=concernHits(x),sc=scores(x);
+   let rank=(inStock?0:1000)+(x.role===p.role?0:120)-sc.pot*2-(x.affinitySubs?.concerns||0)-hits.length*12-((x.qualitySubs?.tolerance||0)/5);
+   return{x,inStock,reserve,hits,sc,rank}})
+  .sort((a,b)=>a.rank-b.rank)}
+function whyCandidate(c,p){let bits=[];
+ bits.push(c.inStock?`Déjà dans ta réserve (${c.reserve} exemplaire${c.reserve>1?'s':''}), aucun achat nécessaire`:'Piste hors stock à acheter seulement si tu la valides');
+ if(c.x.role===p.role)bits.push('même rôle dans la routine');
+ if(c.hits.length)bits.push('agit sur '+c.hits.slice(0,2).join(' et '));
+ bits.push('compatible avec le reste de ta routine');
+ return bits.join(', ')+'.'}
+function candidateCard(c,p,finishUid){let pre=S.replacementLinks[p.id]===c.x.id;let act=finishUid&&c.inStock?`finishWith('${finishUid}','${c.x.id}')`:`chooseReplacement('${p.id}','${c.x.id}')`;let label=finishUid&&c.inStock?'Terminer et mettre ce remplaçant en place':(unitsOf(p.id).some(u=>u.status==='finished')&&c.inStock?'Mettre en place dans ma routine':'Préparer ce remplacement');
+ let bp=c.inStock?null:bestPrice(c.x);
+ return card(c.x,`<p class="small" style="line-height:1.5"><b>Pourquoi celui-ci :</b> ${esc(whyCandidate(c,p))}</p>${bp?`<p><span class="pill">${FAV.includes(bp.merchant)?'':'Pépite hors favoris · '}${esc(bp.merchant)} : ${esc(bp.price)}${bp.per100?' · '+esc(bp.per100):''}</span></p>`:''}
+ <p>${pre?'<span class="pill">✓ Remplaçant présélectionné</span>':''}<button class="primary" onclick="${act}">${label}</button></p>`)}
+
+function bestPrice(x){let e=Object.entries(x.prices||{}).filter(([m,v])=>v.price&&v.price!=='À vérifier');
+ e.sort((a,b)=>(FAV.includes(b[0])?1:0)-(FAV.includes(a[0])?1:0));return e[0]?{merchant:e[0][0],price:e[0][1].price,per100:e[0][1].per100}:null}
+function splitCandidates(p){let c=replacementCandidates(p);
+ let stock=c.filter(x=>x.inStock).slice(0,2);
+ let onlineAll=c.filter(x=>!x.inStock);
+ let bestStockPot=stock.length?Math.max(...stock.map(x=>x.sc.pot)):null;
+ // Achat en ligne seulement s'il est très indiqué : aucun stock compatible, ou il bat nettement (≥5 points) le meilleur du stock
+ let online=onlineAll.find(x=>bestStockPot===null?x.sc.pot>=scores(p).pot-5:x.sc.pot>=bestStockPot+5)||null;
+ return{stock,online,all:c}}
+function prepareReplacement(id){let p=prod(id),{stock,online}=splitCandidates(p);
+ sheet(`<h2>Préparer le remplacement</h2><div class="row">${thumb(p)}<div><b>${esc(p.brand)} ${esc(p.name)}</b><div class="muted">${esc(p.category)} · ${statusOf(id)}</div></div></div>
+ <p class="muted">Même catégorie (${esc(p.category)}), compatibles avec le reste de ta routine, choisis pour tes problèmes de peau : nez et sébum, rougeurs, taches, ridules, sensibilité.</p>
+ <h3>Dans ton stock</h3>
+ ${stock.length?stock.map(x=>candidateCard(x,p)).join(''):"<p class=\"muted\">Aucun remplaçant compatible dans ta réserve.</p>"}
+ <h3>Achat en ligne très indiqué</h3>
+ ${online?candidateCard(online,p):"<p>MySkinK n'a rien de mieux à te proposer</p><p class=\"muted small\">Aucun achat en ligne ne bat nettement ce que tu as déjà en stock pour ce remplacement.</p>"}`)}
+function chooseReplacement(sourceId,candId){let source=prod(sourceId),cand=prod(candId);
+ S.replacementLinks[sourceId]=candId;
+ let finishedUnit=unitsOf(sourceId).find(u=>u.status==='finished');
+ let candUnit=unitsOf(candId).find(u=>u.status==='unopened');
+ if(finishedUnit&&candUnit){candUnit.status='open';candUnit.openedOn=new Date().toISOString().slice(0,10);
+  for(let per of['morning','evening'])for(let r of S.routine[per]||[])if(r.productId===sourceId){r.productId=candId;r.unitId=candUnit.id}
+  save();closeSheet();render();toast(cand.name+' est en place dans ta routine, à la même place.');return}
+ save();closeSheet();render();
+ toast(candUnit?'Remplaçant présélectionné : il prendra la place dès que tu marqueras l’autre terminé.':'Piste présélectionnée : à acheter quand tu décideras de renouveler.')}
+function replacementsSection(){let units=S.units.filter(u=>u.status==='soon_finished'||u.status==='finished');
+ let seen=new Set(),items=[];
+ for(let u of units){if(seen.has(u.productId))continue;seen.add(u.productId);let p=prod(u.productId);if(p)items.push({u,p})}
+ if(!items.length)return `<div class="card"><h2 style="margin-top:0">Remplacements à préparer</h2><p class="muted">Aucun produit bientôt terminé pour le moment. Quand tu en marqueras un, je te proposerai ici un remplaçant de même catégorie, compatible avec ta routine.</p></div>`;
+ return `<h2>Remplacements à préparer</h2>`+items.map(({u,p})=>{let preId=S.replacementLinks[p.id],pre=preId?prod(preId):null;
+  return `<article class="card"><div class="row">${thumb(p)}<div class="grow" onclick="detail('${p.id}')"><div class="muted">${esc(p.brand)} · ${esc(p.category)} · ${esc(p.format||'')}</div><b>${esc(p.name)}</b>
+  <div><span class="pill ${u.status==='soon_finished'?'warn':'out'}">${statusLabel(u.status)}</span>${pre?`<span class="pill">Remplaçant prêt : ${esc(pre.brand)} ${esc(pre.name)}</span>`:''}</div></div>
+  <button class="score" onclick="explain('${p.id}')" aria-label="Comprendre cette note"><b>${scores(p).pot}</b>Potentiel</button></div>
+  <p><button class="primary" style="width:100%" onclick="prepareReplacement('${p.id}')">Préparer le remplacement</button></p></article>`}).join('')}
 function compatible(p){return S.products.filter(x=>x.id!==p.id&&(x.category===p.category||x.role===p.role)&&stockCount(x.id)>0)
  .sort((a,b)=>scores(b).pot-scores(a).pot)}
-function prepareLater(id){let p=prod(id),c=compatible(p);
- sheet(`<h2>Préparer pour plus tard</h2><p class="muted">Remplaçant présélectionné pour ${esc(p.name)}, parmi tes produits compatibles en stock.</p>
- ${c.map(x=>card(x,`<button class="primary" onclick="S.replacementLinks['${id}']='${x.id}';save();toast('Remplaçant présélectionné.');closeSheet()">Choisir celui-ci</button>`)).join('')||'<p>MySkinK n’a rien de mieux à te proposer</p>'}`)}
-function finishFlow(uid){let u=S.units.find(x=>x.id===uid),p=prod(u.productId),c=compatible(p);
- let preId=S.replacementLinks[p.id],pre=c.find(x=>x.id===preId)||c[0],alt=c.find(x=>x.id!==pre?.id);
+function prepareLater(id){prepareReplacement(id)}
+function finishFlow(uid){let u=S.units.find(x=>x.id===uid),p=prod(u.productId),{stock,online}=splitCandidates(p);
+ let preId=S.replacementLinks[p.id];
+ stock=[...stock].sort((a,b)=>(b.x.id===preId)-(a.x.id===preId));
  sheet(`<h2>Marquer terminé</h2><p><b>${esc(p.brand)} ${esc(p.name)}</b></p>
- ${pre?`<h3>Remplaçant présélectionné</h3>${card(pre,`<button class="primary" onclick="finishWith('${uid}','${pre.id}')">Utiliser ce remplaçant</button>`)}
- ${alt?`<h3>Alternative de Tommy</h3>${card(alt,`<button onclick="finishWith('${uid}','${alt.id}')">Utiliser cette alternative</button>`)}`:'<p>MySkinK n’a rien de mieux à te proposer</p>'}
- `:'<p>MySkinK n’a rien de mieux à te proposer</p>'}
- <p><button onclick="prepareLater('${p.id}')">Préparer pour plus tard</button> <button onclick="finishWith('${uid}',null)">Terminer sans remplaçant</button></p>`)}
+ <h3>Dans ton stock</h3>
+ ${stock.length?stock.map(x=>candidateCard(x,p,uid)).join(''):"<p class=\"muted\">Aucun remplaçant compatible dans ta réserve.</p>"}
+ <h3>Achat en ligne très indiqué</h3>
+ ${online?candidateCard(online,p,uid):"<p>MySkinK n'a rien de mieux à te proposer</p>"}
+ <p><button onclick="finishWith('${uid}',null)">Terminer sans remplaçant</button></p>`)}
 function finishWith(uid,replId){let u=S.units.find(x=>x.id===uid);u.status='finished';
  if(replId){let ru=S.units.find(x=>x.productId===replId&&x.status!=='finished');
   if(ru){ru.status='open';ru.openedOn=new Date().toISOString().slice(0,10)}
