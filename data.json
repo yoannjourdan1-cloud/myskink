@@ -14,7 +14,7 @@
   "productBId": "",
   "returnTab": "products"
  },
- "lastSyncedBatch": "lot1-2026-12-19",
+ "lastSyncedBatch": "catalogue-2027-01-prep-2026-12-24",
  "lastSyncAt": "2026-12-19T08:00:00Z",
  "syncJournal": [
   {
@@ -2532,6 +2532,296 @@
     "reserves": [
      "Trop riche et occlusif pour ta zone T en usage quotidien sur tout le visage.",
      "Tu as déjà le Cicalfate en réserve : les deux se recouvrent, un seul suffit à la fois."
+    ]
+   }
+  },
+  {
+   "id": "prod-gg-porefectly",
+   "brand": "Geek & Gorgeous",
+   "name": "Porefectly Clear 2% Salicylic Acid Serum",
+   "category": "Sérum",
+   "format": "30 ml",
+   "role": "bha",
+   "slot": "evening",
+   "frequencyLabel": "2-3 soirs/semaine, zone T",
+   "expectedActions": [
+    "Acide salicylique 2 % : désincruste les pores du nez et les microkystes",
+    "Sarcosine séborégulatrice + allantoïne apaisante"
+   ],
+   "synergyTags": {
+    "role": "bha",
+    "avoid": [
+     "strong_acids",
+     "retinoid"
+    ]
+   },
+   "qualitySubs": {
+    "efficacy": 86,
+    "formula": 88,
+    "tolerance": 76,
+    "reviews": 84,
+    "value": 96
+   },
+   "affinitySubs": {
+    "concerns": 94,
+    "skin": 86,
+    "routine": 82,
+    "preferences": 92
+   },
+   "reliabilitySubs": {
+    "inci": 98,
+    "sources": 88,
+    "dosage": 98,
+    "independence": 82,
+    "freshness": 92
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 90,
+    "verifiedInci": true
+   },
+   "prices": {
+    "Skin Caféine": {
+     "price": "8,50 €",
+     "per100": "28,33 € / 100 ml",
+     "checkedAt": "2026-12-26",
+     "status": "ok",
+     "note": "En stock, vérifié 26 déc."
+    },
+    "Site officiel": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-26",
+     "status": "ok"
+    }
+   },
+   "imageUrl": "https://www.skintemple.rs/uploads/store/products/thumbnails/tmb-geekgorgeous-porefectly-clear-serum-sa-salicilnom-kiselinom-30ml-68f0d46553a9b.webp",
+   "explanation": {
+    "whySelected": "C'est le vrai manque de ton stock : tu as un peeling AHA/BHA fort et l'ilso sébum ponctuel, mais aucun BHA doux sans rinçage à utiliser régulièrement sur le nez et la zone T séborrhéique, là où vivent tes microkystes. Le salicylique 2 % est l'actif de référence des pores, liposoluble, il entre dans le pore au lieu de rester en surface. Geek & Gorgeous le formule en gel léger de 11 ingrédients, sans parfum, avec sarcosine et allantoïne, noté 4,6/5 sur plus de 90 avis chez Skin Caféine et cité comme le best-seller de la marque par les revues indépendantes. Paula's Choice 2 % BHA fait le même travail pour environ 33-39 €, quatre fois plus cher, sans bénéfice clair pour toi. À 8,50 €, c'est la piste la plus rentable du lot.",
+    "highlight": "Salicylique 2 % publié + sarcosine + allantoïne, 11 ingrédients, sans parfum.",
+    "routineFit": "Le soir, 2-3 fois par semaine, ciblé nez/front/menton, pas sur les joues rasées. Jamais le même soir que le rétinal ni que le peeling AHA/BHA.",
+    "reserves": [
+     "Introduction progressive : picotements possibles, zone T seulement au début.",
+     "Si sécheresse, espacer ; SPF le matin comme toujours."
+    ]
+   }
+  },
+  {
+   "id": "prod-bioderma-ar",
+   "brand": "Bioderma",
+   "name": "Sensibio AR+ Cream",
+   "category": "Crème",
+   "format": "40 ml",
+   "role": "anti_rougeurs",
+   "slot": "both",
+   "frequencyLabel": "Matin et/ou soir",
+   "expectedActions": [
+    "Rosactiv 2.0 : rougeurs, érythrose et petits vaisseaux visibles",
+    "Hydratation 24h, barrière, texture non grasse sans parfum"
+   ],
+   "synergyTags": {
+    "role": "anti_rougeurs",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 84,
+    "formula": 84,
+    "tolerance": 90,
+    "reviews": 86,
+    "value": 82
+   },
+   "affinitySubs": {
+    "concerns": 94,
+    "skin": 90,
+    "routine": 86,
+    "preferences": 86
+   },
+   "reliabilitySubs": {
+    "inci": 94,
+    "sources": 88,
+    "dosage": 64,
+    "independence": 78,
+    "freshness": 92
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 90,
+    "verifiedInci": true
+   },
+   "prices": {
+    "Newpharma": {
+     "price": "15,29 €",
+     "per100": "38,23 € / 100 ml",
+     "checkedAt": "2026-12-26",
+     "status": "ok",
+     "note": "-42 %, en stock, vérifié 26 déc."
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-26",
+     "status": "ok"
+    }
+   },
+   "imageUrl": "https://cdn2.primor.eu/media/catalog/product/cache/8d3aba296f7a18b5251ee30fa5db42b2/3/7/3701129812099____Sensibio_AR__Crema_8188.jpg",
+   "explanation": {
+    "whySelected": "Bioderma AR+ et AESTURA ne font pas le même travail, donc je garde les deux mais pas au même moment. AESTURA est une crème barrière riche du soir, céramides/cholestérol/acides gras, pour joues qui tirent, rasage, rétinal. Bioderma AR+ est la seule de ton stock ciblée érythrose et télangiectasies des ailes du nez : Rosactiv 2.0, acide glycyrrhétinique apaisant, phytosphingosine, squalane, sans parfum, texture non grasse pensée jour sous SPF, -35 % de rougeurs après 28 jours dans une étude marque sur 19 personnes, 4,5/5 sur 265 avis certifiés Newpharma. Si tu ne devais en acheter qu'une pour ton problème nommé rougeurs, c'est Bioderma, plus indiquée et 15,29 €. AESTURA, c'est le test barrière plaisir que tu veux faire, en renouvellement. Les deux ensemble seulement si tu les sépares jour rougeurs / soir barrière, sinon doublon de crème.",
+    "highlight": "Rosactiv 2.0 anti-rougeurs, sans parfum, non gras, 40 ml.",
+    "routineFit": "Matin avant SPF les jours de rougeurs/rasage, ailes du nez et joues. Soir AESTURA si testée. Ne remplace pas le SPF.",
+    "reserves": [
+     "Pas de SPF intégré, à superposer le matin.",
+     "Tube 40 ml, se termine plus vite qu'une crème 80 ml.",
+     "Dosages actifs non publiés, malus fiabilité."
+    ]
+   }
+  },
+  {
+   "id": "prod-aestura-cream",
+   "brand": "AESTURA",
+   "name": "Atobarrier365 Cream",
+   "category": "Crème",
+   "format": "80 ml",
+   "role": "barrier_cream",
+   "slot": "both",
+   "frequencyLabel": "Matin et/ou soir",
+   "expectedActions": [
+    "Capsules de céramides à haute densité, cholestérol et acides gras",
+    "Barrière cutanée, tiraillements et joues sensibles au rasage"
+   ],
+   "synergyTags": {
+    "role": "barrier_cream",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 84,
+    "formula": 88,
+    "tolerance": 88,
+    "reviews": 85,
+    "value": 62
+   },
+   "affinitySubs": {
+    "concerns": 86,
+    "skin": 90,
+    "routine": 88,
+    "preferences": 90
+   },
+   "reliabilitySubs": {
+    "inci": 95,
+    "sources": 85,
+    "dosage": 60,
+    "independence": 70,
+    "freshness": 90
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 80,
+    "verifiedInci": true
+   },
+   "prices": {
+    "Stylevana": {
+     "price": "31,00 €",
+     "per100": "38,75 € / 100 ml",
+     "checkedAt": "2026-12-26",
+     "status": "ok",
+     "note": "En stock, vérifié 26 déc."
+    },
+    "Amazon.fr": {
+     "price": "31,00 €",
+     "per100": "38,75 € / 100 ml",
+     "checkedAt": "2026-12-26",
+     "status": "verify",
+     "note": "Marketplace, revérifier vendeur avant achat"
+    },
+    "YesStyle": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-26",
+     "status": "verify",
+     "note": "Prix € non confirmé, ~32 $ US"
+    }
+   },
+   "imageUrl": "https://incidecoder-content.storage.googleapis.com/80c753f4-d6bd-4535-ac21-06a0aa4b41fe/products/aestura-ato-barrier-365/aestura-ato-barrier-365_front_photo.jpg",
+   "explanation": {
+    "whySelected": "Tu veux la tester parce que tout le monde en parle : analyse honnête, ce n'est pas du bullshit, mais ce n'est pas un manque non plus. La formule coche le trio lipidique complet de la barrière, céramides dont Ceramide NP et deux céramides synthétiques haut dans l'INCI, cholestérol, acides gras stéarique/palmitique, plus glycérine, squalane, allantoïne, niacinamide en petite quantité, sans parfum. C'est exactement le design le mieux documenté en réparation de barrière, et la marque Amorepacific la positionne en dermo coréenne, testée dermatologiquement, non comédogène, seal National Eczema Association aux US. Là où le marketing gonfle : capsules à haute densité et 120 heures d'hydratation sont des claims marque sur petits panels, dosages non publiés, et tu as déjà six crèmes barrière dont SoonJung, CeraVe PM, Cicaplast, Cicalfate, plus l'essence AESTURA. Donc je la garde comme piste test plaisir/renouvellement hiver, soir et joues, pas comme achat urgent ni crème de jour zone T.",
+    "highlight": "Trio céramides + cholestérol + acides gras, sans parfum, 80 ml. Vrai design barrière, claims capsules/120h à prendre comme marketing.",
+    "routineFit": "Soir après rétinal en sandwich, ou matin de rasage sur joues seulement, fine couche. Éviter nez/zone T séborrhéique au début, texture riche. Ne remplace pas Bioderma AR+ le jour rougeurs.",
+    "reserves": [
+     "Riche pour zone T/microkystes : joues/soir d'abord, surveiller pores du nez.",
+     "Dosages céramides non publiés, prix FR 31 € Stylevana/Amazon marketplace à revérifier vendeur.",
+     "Doublon de fonction avec tes 6 crèmes barrière : test à l'occasion d'un renouvellement, pas en plus de tout."
+    ]
+   }
+  },
+  {
+   "id": "prod-bioderma-photoderm-m",
+   "brand": "Bioderma",
+   "name": "Photoderm M SPF50+ Teinte Claire",
+   "category": "Solaire",
+   "format": "40 ml",
+   "role": "spf_tinted",
+   "slot": "morning",
+   "frequencyLabel": "Matin, jours d'exposition / taches",
+   "expectedActions": [
+    "SPF50+ UVA renforcés + oxydes de fer : lumière visible et lentigos",
+    "Gel-crème teinté clair, glabridine anti-taches"
+   ],
+   "synergyTags": {
+    "role": "spf_tinted",
+    "avoid": []
+   },
+   "qualitySubs": {
+    "efficacy": 86,
+    "formula": 84,
+    "tolerance": 82,
+    "reviews": 80,
+    "value": 88
+   },
+   "affinitySubs": {
+    "concerns": 92,
+    "skin": 84,
+    "routine": 84,
+    "preferences": 76
+   },
+   "reliabilitySubs": {
+    "inci": 90,
+    "sources": 86,
+    "dosage": 78,
+    "independence": 80,
+    "freshness": 92
+   },
+   "coverage": {
+    "quality": 100,
+    "affinity": 100,
+    "reliability": 88,
+    "verifiedInci": true
+   },
+   "prices": {
+    "Univers Pharmacie": {
+     "price": "13,95 €",
+     "per100": "34,88 € / 100 ml",
+     "checkedAt": "2026-12-26",
+     "status": "ok",
+     "note": "En stock, vérifié 26 déc."
+    },
+    "Easypara": {
+     "price": "À vérifier",
+     "per100": null,
+     "checkedAt": "2026-12-26",
+     "status": "verify"
+    }
+   },
+   "imageUrl": "https://universpharmacie.fr/37084-large_default/bioderma-photoderm-m-gel-creme-spf50-teinte-claire-40ml.webp",
+   "explanation": {
+    "whySelected": "Je remplace Eucerin Thiamidol par ce SPF teinté, et voici pourquoi. Thiamidol est scientifiquement sérieux, inhibiteur de tyrosinase humaine, études marque et revue 2026, mais le Dual Serum coûte 34,70 à 39,90 € les 30 ml en France, contient Alcohol Denat. en 2e ingrédient et du parfum, mauvais mariage avec ton érythrose et tes joues rasées, et l'effet lentigos reste lent et partiel. Tes taches sont débutantes et tu as déjà rétinal, trois azélaïques et niacinamide. Le vrai manque, c'est la prévention lumière visible : tes deux SPF actuels sont non teintés, sans oxydes de fer. Photoderm M SPF50+ teinte claire apporte UVA renforcés, oxydes de fer et glabridine pour 13,95 €, soit moins de la moitié du sérum, et protège le travail de tout le reste. Eucerin reste une option plus tard si les lentigos progressent malgré SPF teinté + rétinal + azélaïque.",
+    "highlight": "SPF50+ + oxydes de fer anti-lumière visible, teinte claire, 14,35 €. Prévention avant sérum cher.",
+    "routineFit": "Matin en dernière étape, quantité généreuse, jours d'extérieur, conduite, terrasse, voyage. Tester teinte sur mâchoire, estomper bordures, barbe/rasage. Garder tes SPF non teintés les jours bureau.",
+    "reserves": [
+     "Teinte claire à valider sur ta carnation, risque effet maquillage si trop de matière.",
+     "40 ml se termine vite si usage quotidien généreux.",
+     "Ne fait pas disparaître un lentigo installé, il empêche d'aggraver."
     ]
    }
   }

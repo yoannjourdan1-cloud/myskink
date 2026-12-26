@@ -33,16 +33,22 @@ input,select,textarea{width:100%;min-height:48px;border:1px solid var(--beige);b
 .filterlabel{font-weight:700;color:var(--accent);margin:14px 0 2px}.filters button{min-height:48px}.count{color:#5E6A5C;margin:8px 0}
 .segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--beige);padding:6px;border-radius:18px;margin:10px 0}.segmented button{border:0;background:transparent}.segmented button.on{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:0 2px 8px #30372f18}.weektable{width:100%;border-collapse:separate;border-spacing:4px}.weektable th,.weektable td{text-align:center;padding:6px 2px}.weektable th{font-size:13px;color:#5E6A5C}.weektable td:first-child{text-align:left;min-width:118px}.weekcheck{display:inline-flex;align-items:center;justify-content:center;width:36px;height:48px;min-height:48px;border-radius:14px;background:#DCE8D8;color:#354B33;font-weight:800;border:1px solid #B9CDB4;padding:0}.weekrest{color:#9AA397;width:36px;height:48px;min-height:48px;border-radius:14px;background:transparent;border:1px dashed var(--beige);padding:0}.comparetable{width:100%;border-collapse:separate;border-spacing:0 6px}.comparetable th,.comparetable td{padding:8px;text-align:left;vertical-align:top}.comparetable th{background:var(--beige);border-radius:10px}.comparetable td{background:var(--surface);border-top:1px solid var(--beige);border-bottom:1px solid var(--beige)}.routinerow{cursor:pointer}.daychips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.daychips button{min-width:48px;padding:8px}.daychips button.on{background:var(--accent);color:#fff}.weekday{border-top:1px solid var(--beige);padding:10px 0}.weekday:first-of-type{border-top:0}.analysis{border-color:var(--sage);background:linear-gradient(145deg,#FFFEFA,#E4ECE1)}.request{border-top:1px solid var(--beige);padding:10px 0}.request:first-of-type{border-top:0}
 </style></head><body>
-<header><h1>MySkink</h1><button id="settingsBtn" aria-label="Réglages">⚙️ Réglages</button></header>
+<header><div><h1>MySkink</h1><div class="muted small">v2026-12-26 lot 2</div></div><button id="settingsBtn" aria-label="Réglages">⚙️ Réglages</button></header>
 <main id="app"><p>Chargement de ta routine…</p></main>
 <nav id="nav"></nav><div id="modal"></div><div id="toast" class="toast hidden"></div>
 <script>
-const KEY='myskink_v1_state', FAV=['YesStyle','Amazon.fr','Easypara','The Ordinary','Site officiel'];
+const KEY='myskink_v1_state',KEY_PREV='myskink_v1_state_prev',APP_VERSION='v2026-12-26 lot 2', FAV=['YesStyle','Amazon.fr','Easypara','The Ordinary','Site officiel'];
 const QW={efficacy:40,formula:30,tolerance:15,reviews:10,value:5},AW={concerns:43.75,skin:31.25,routine:18.75,preferences:6.25},RW={inci:25,sources:30,dosage:20,independence:15,freshness:10};
 let S=null,tab='home',period=(new Date().getHours()<15?'morning':'evening'),filter='all',query='',catFilter='all',merchantFilter='all',shopQuery='',shopCatFilter='all',shopMerchantFilter='all',routineView='day',editorPeriod='evening',weekEditing=false;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const prod=id=>S.products.find(p=>p.id===id),unitsOf=id=>S.units.filter(u=>u.productId===id);
-function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+let lastSaveError='';
+function richness(x){return x?((x.products?.length||0)*10+(x.units?.length||0)*5+Object.keys(x.evaluations||{}).length*3+((x.routine?.morning?.length||0)+(x.routine?.evening?.length||0))*2):0}
+function save(){try{let cur=null;try{cur=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(cur&&richness(S)<10&&richness(cur)>richness(S)*2){lastSaveError='État vide bloqué, copie riche protégée';return false}
+ let old=localStorage.getItem(KEY);localStorage.setItem(KEY,JSON.stringify(S));
+ try{if(old&&richness(JSON.parse(old))>=richness(S)/2)localStorage.setItem(KEY_PREV,old)}catch(e){}
+ lastSaveError='';return true}catch(e){lastSaveError='Sauvegarde locale impossible : exporte depuis Réglages';try{toast(lastSaveError)}catch(_){}return false}}
 function toast(m){let t=$('#toast');t.textContent=m;t.classList.remove('hidden');setTimeout(()=>t.classList.add('hidden'),3200)}
 function wavg(subs,w){let n=0,d=0;for(let k in w)if(typeof subs?.[k]==='number'){n+=subs[k]*w[k];d+=w[k]}return d?n/d:0}
 function scores(p){let q=wavg(p.qualitySubs,QW),a=wavg(p.affinitySubs,AW),r=wavg(p.reliabilitySubs,RW);
@@ -208,8 +214,8 @@ function render(){nav();let el=$('#app');
  if(tab==='home'){let open=S.units.filter(u=>u.status==='open').length,res=S.units.filter(u=>u.status==='unopened').length;
   el.innerHTML=`<img class="logo" src="logo.jpg" alt="Logo MySkink">
   ${replacementsSection()}
-  ${analysisSection()}
   ${purchaseProposalsSection()}
+  ${analysisSection()}
   <div class="grid"><div class="card"><div class="big">${open}</div>dans la routine</div><div class="card"><div class="big">${res}</div>en réserve</div></div>
   ${backupDue()?`<div class="card"><b>💾 Pense à ta sauvegarde</b><p class="muted">Exporte tes données depuis Réglages pour les garder en sécurité.</p></div>`:''}`}
  if(tab==='products'){let cats=['all','Dans la routine','En réserve','Bientôt terminé','Terminé','Nouveau · Hors stock'];
@@ -402,14 +408,18 @@ function finishWith(uid,replId){let u=S.units.find(x=>x.id===uid);u.status='fini
   for(let per of['morning','evening'])for(let r of S.routine[per])if(r.productId===u.productId){r.productId=replId;if(ru)r.unitId=ru.id;r.hiddenInDayWeek=['prod-heimish','prod-oil-skin1004'].includes(replId)}}
  save();closeSheet();render();toast(replId?'Produit terminé, remplaçant dans ta routine.':'Produit marqué terminé.')}
 function backupDue(){let d=S.settings.lastBackupAt;return!d||(Date.now()-new Date(d))>30*864e5}
-function settings(){sheet(`<h2>Réglages</h2>
- <p class="muted">Données 100 % locales sur ton téléphone. Aucun compte, aucun secret.</p>
+function settings(){let prev=null;try{prev=JSON.parse(localStorage.getItem(KEY_PREV))}catch(e){}
+ sheet(`<h2>Réglages</h2>
+ <div class="card"><b>État</b><p class="muted">${APP_VERSION} · ${S.products.length} produits · ${S.units.length} exemplaires · routine ${S.routine.morning.length}/${S.routine.evening.length}</p>
+ <p class="muted">Sauvegarde locale : ${lastSaveError?'⚠️ '+esc(lastSaveError):'✅ OK'} · copie précédente : ${prev?prev.products.length+' produits / '+prev.units.length+' exemplaires':'aucune pour le moment'}</p>
+ <p class="muted">Dernière exportation : ${S.settings.lastBackupAt?new Date(S.settings.lastBackupAt).toLocaleDateString('fr-FR'):'jamais'}${backupDue()?' · rappel : pense à exporter':''}</p></div>
+ <div class="card"><b>Sauvegarde</b><p class="muted">Données 100 % locales sur ton téléphone. Aucun compte, aucun secret.</p>
  <p><button class="primary" onclick="exportData()">Exporter ma sauvegarde JSON</button></p>
- <label>Importer une sauvegarde (fusion, sans écraser tes choix)</label><input type="file" accept=".json,application/json" onchange="importData(this.files[0])">
+ <label>Importer une sauvegarde (fusion, sans écraser tes choix)</label><input type="file" accept=".json,application/json" onchange="importData(this.files[0])"></div>
+ <details class="card"><summary><b>Avancé</b> <span class="muted">technique, rarement utilisé</span></summary>
  <label>Catalogue mensuel GitHub (lecture seule)</label><input id="catUrl" placeholder="https://…/catalogue.json" value="${esc(S.settings.githubRepoUrl||'')}">
  <p><button onclick="syncCatalog()">Synchroniser le catalogue</button></p>
- <p class="muted">Dernière sauvegarde : ${S.settings.lastBackupAt?new Date(S.settings.lastBackupAt).toLocaleDateString('fr-FR'):'jamais'}${backupDue()?' · rappel : pense à exporter':''}</p>
- <p class="muted">Version lot 1 · ${S.products.length} produits · ${S.units.length} exemplaires</p>`)}
+ <p class="muted small">Adresse gérée par Tommy. Ne la modifie que s’il te donne une nouvelle adresse, sinon les lots mensuels ne arriveront plus.</p></details>`)}
 function exportData(){S.settings.lastBackupAt=new Date().toISOString();save();
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
  a.download='myskink-sauvegarde-'+new Date().toISOString().slice(0,10)+'.json';a.click();toast('Sauvegarde exportée.')}
@@ -426,7 +436,7 @@ async function syncCatalog(){let url=$('#catUrl').value.trim();if(!url)return to
   S.settings.githubRepoUrl=url;save();closeSheet();render();toast('Catalogue synchronisé, tes choix sont intacts.')}catch(e){toast('Catalogue injoignable pour le moment.')}}
 $('#settingsBtn').onclick=settings;
 async function init(){let catalog=await(await fetch('data.json')).json();
- let local=null;try{local=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ let local=null,prev=null;try{local=JSON.parse(localStorage.getItem(KEY))}catch(e){} try{prev=JSON.parse(localStorage.getItem(KEY_PREV))}catch(e){} if((!local||richness(local)<10)&&prev&&richness(prev)>richness(local))local=prev; if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{})
  if(local&&local.products){S=local;
   // Catalogue embarqué plus récent : met à jour les fiches, jamais les choix personnels
   for(let p of catalog.products){let ex=S.products.find(x=>x.id===p.id);if(ex)Object.assign(ex,p);else S.products.push(p)}
