@@ -32,12 +32,13 @@ input,select,textarea{width:100%;min-height:48px;border:1px solid var(--beige);b
 .explain p{margin:0}.sheet li{margin:6px 0;line-height:1.5}
 .filterlabel{font-weight:700;color:var(--accent);margin:14px 0 2px}.filters button{min-height:48px}.count{color:#5E6A5C;margin:8px 0}
 .segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--beige);padding:6px;border-radius:18px;margin:10px 0}.segmented button{border:0;background:transparent}.segmented button.on{background:var(--surface);color:var(--accent);font-weight:700;box-shadow:0 2px 8px #30372f18}.weektable{width:100%;border-collapse:separate;border-spacing:4px}.weektable th,.weektable td{text-align:center;padding:6px 2px}.weektable th{font-size:13px;color:#5E6A5C}.weektable td:first-child{text-align:left;min-width:118px}.weekcheck{display:inline-flex;align-items:center;justify-content:center;width:36px;height:48px;min-height:48px;border-radius:14px;background:#DCE8D8;color:#354B33;font-weight:800;border:1px solid #B9CDB4;padding:0}.weekrest{color:#9AA397;width:36px;height:48px;min-height:48px;border-radius:14px;background:transparent;border:1px dashed var(--beige);padding:0}.comparetable{width:100%;border-collapse:separate;border-spacing:0 6px}.comparetable th,.comparetable td{padding:8px;text-align:left;vertical-align:top}.comparetable th{background:var(--beige);border-radius:10px}.comparetable td{background:var(--surface);border-top:1px solid var(--beige);border-bottom:1px solid var(--beige)}.routinerow{cursor:pointer}.daychips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.daychips button{min-width:48px;padding:8px}.daychips button.on{background:var(--accent);color:#fff}.weekday{border-top:1px solid var(--beige);padding:10px 0}.weekday:first-of-type{border-top:0}.analysis{border-color:var(--sage);background:linear-gradient(145deg,#FFFEFA,#E4ECE1)}.request{border-top:1px solid var(--beige);padding:10px 0}.request:first-of-type{border-top:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.pill.fav{background:#FFF3CD;color:#6B5310}.pill.stale{background:#F6D9D4;color:#7A2E22}.pill.fresh{background:#E4ECE1;color:#354B33}
 </style></head><body>
-<header><div><h1>MySkink</h1><div class="muted small">v2026-12-26 lot 2</div></div><button id="settingsBtn" aria-label="Réglages">⚙️ Réglages</button></header>
+<header><div><h1>MySkink</h1><div class="muted small">v2026-12-26 lot 3</div></div><button id="settingsBtn" aria-label="Réglages">⚙️ Réglages</button></header>
 <main id="app"><p>Chargement de ta routine…</p></main>
-<nav id="nav"></nav><div id="modal"></div><div id="toast" class="toast hidden"></div>
+<nav id="nav" aria-label="Navigation principale"></nav><div id="modal"></div><div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 <script>
-const KEY='myskink_v1_state',KEY_PREV='myskink_v1_state_prev',APP_VERSION='v2026-12-26 lot 2', FAV=['YesStyle','Amazon.fr','Easypara','The Ordinary','Site officiel'];
+const KEY='myskink_v1_state',KEY_PREV='myskink_v1_state_prev',APP_VERSION='v2026-12-26 lot 3', FAV=['YesStyle','Amazon.fr','Easypara','The Ordinary','Site officiel'];
 const QW={efficacy:40,formula:30,tolerance:15,reviews:10,value:5},AW={concerns:43.75,skin:31.25,routine:18.75,preferences:6.25},RW={inci:25,sources:30,dosage:20,independence:15,freshness:10};
 let S=null,tab='home',period=(new Date().getHours()<15?'morning':'evening'),filter='all',query='',catFilter='all',merchantFilter='all',shopQuery='',shopCatFilter='all',shopMerchantFilter='all',routineView='day',editorPeriod='evening',weekEditing=false;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -64,41 +65,89 @@ function experienceLabel(id){let ev=S.evaluations?.[id];if(!ev)return'— · Non
 function isExcluded(id){let ev=S.evaluations?.[id];return!!(ev&&(ev.excluded||ev.tolerance==='mauvaise'))}
 function stockCount(id){return unitsOf(id).filter(u=>u.status!=='finished').length}
 function icon(p){return {'Nettoyant':'🫧','Sérum':'💧','Toner':'🌿','Crème':'🧴','Solaire':'☀️','Exfoliant':'✨','Yeux & Lèvres':'👁️'}[p.category]||'🌱'}
-function thumb(p){return `<div class="thumb">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="" loading="lazy" onerror="this.remove()">`:icon(p)}</div>`}
+function thumb(p){return `<div class="thumb">${p.imageUrl?`<img src="${esc(p.imageUrl)}" alt="Photo ${esc(p.brand)} ${esc(p.name)}" loading="lazy" onerror="this.remove()">`:`<span aria-hidden="true">${icon(p)}</span>`}</div>`}
+function parsePrice(v){if(!v||v==='À vérifier')return null;let n=parseFloat(String(v).replace(/[^0-9,.-]/g,'').replace(',','.'));return isNaN(n)?null:n}
+function priceEntries(x){return Object.entries(x.prices||{}).filter(([m,v])=>parsePrice(v.price)!==null)
+ .map(([m,v])=>({merchant:m,price:v.price,per100:v.per100,checkedAt:v.checkedAt,status:v.status,value:parsePrice(v.price),isFavorite:FAV.includes(m)}))
+ .sort((a,b)=>a.value-b.value||(b.isFavorite-a.isFavorite))}
+function bestPrice(x){let e=priceEntries(x);return e[0]||null}
+function favoritePrice(x){let e=priceEntries(x).filter(v=>v.isFavorite);return e[0]||null}
+function priceAgeDays(v){if(!v?.checkedAt)return null;let d=Math.floor((Date.now()-new Date(v.checkedAt+'T12:00:00'))/864e5);return isNaN(d)?null:Math.max(0,d)}
+function priceFreshBadge(v){let age=priceAgeDays(v);if(age===null)return '<span class="pill warn">date du prix inconnue</span>';
+ let label=age===0?"prix vérifié aujourd'hui":age===1?'prix d’hier · 1 j':`prix il y a ${age} j`;
+ return `<span class="pill ${age>30?'stale':age>14?'warn':'fresh'}">${label}${age>30?' · à revérifier':''}</span>`}
+function bestPriceHTML(x){let bp=bestPrice(x);if(!bp)return '<span class="muted small">Prix à vérifier chez tes marchands favoris</span>';
+ let fav=favoritePrice(x),out=`<span class="pill">Moins cher${bp.isFavorite?' · ★ favori':''} · ${esc(bp.merchant)} : ${esc(bp.price)}${bp.per100?' · '+esc(bp.per100):''}</span>${priceFreshBadge(bp)}`;
+ if(fav&&fav.merchant!==bp.merchant)out+=`<span class="pill fav">★ Favori ${esc(fav.merchant)} : ${esc(fav.price)}</span>`;
+ if(!bp.isFavorite&&!fav)out+='<span class="pill fav">Pépite hors favoris</span>';
+ return out}
+function isSensitivePao(p){return p.category==='Solaire'||/spf|sunscreen/i.test(p.role||'')||/retinoid|rétinal|rétinol/i.test((p.role||'')+' '+p.name)}
+function paoMonthsOf(p,u){return Number(u?.paoMonths||p?.paoMonths||12)}
+function paoInfo(u,p){if(!u||!['open','soon_finished'].includes(u.status))return null;
+ if(!u.openedOn)return{level:'unknown',label:'Date d’ouverture à renseigner'};
+ let opened=new Date(u.openedOn+'T12:00:00');if(isNaN(opened))return{level:'unknown',label:'Date d’ouverture à corriger'};
+ let expiry=new Date(opened);expiry.setMonth(expiry.getMonth()+paoMonthsOf(p,u));
+ let daysLeft=Math.ceil((expiry-Date.now())/864e5),warnDays=isSensitivePao(p)?60:30;
+ if(daysLeft<0)return{level:'expired',daysLeft,expiry,label:`PAO dépassé depuis ${-daysLeft} j`};
+ if(daysLeft<=warnDays)return{level:'soon',daysLeft,expiry,label:`PAO : plus que ${daysLeft} j`};
+ return{level:'ok',daysLeft,expiry,label:`PAO jusqu’au ${expiry.toLocaleDateString('fr-FR')}`}}
+function paoBadgeForProduct(p){let infos=unitsOf(p.id).map(u=>paoInfo(u,p)).filter(x=>x&&x.level!=='ok');
+ if(!infos.length)return '';let i=infos.sort((a,b)=>(a.daysLeft??9999)-(b.daysLeft??9999))[0];
+ return `<span class="pill ${i.level==='expired'?'stale':'warn'}">⏳ ${esc(i.label)}${isSensitivePao(p)?' · SPF/rétinoïde':''}</span>`}
+function paoAlerts(){let out=[];for(let u of S.units){let p=prod(u.productId),i=paoInfo(u,p);if(p&&i&&i.level!=='ok')out.push({u,p,i})}return out}
+function paoAlertsSection(){let a=paoAlerts();if(!a.length)return '';
+ return `<div class="card" role="alert" style="border-color:#D9A441"><h2 style="margin-top:0">⏳ Ouverture / PAO à surveiller (${a.length})</h2>
+ ${a.map(({p,i})=>`<p><b>${esc(p.brand)} ${esc(p.name)}</b> <span class="pill ${i.level==='expired'?'stale':'warn'}">${esc(i.label)}</span>${isSensitivePao(p)?'<span class="pill fav">SPF/rétinoïde : prudence</span>':''}<br><button onclick="detail('${p.id}')">Renseigner / corriger la date d’ouverture</button></p>`).join('')}
+ <p class="muted small">PAO indicatif prérempli (12 mois), à confirmer sur l’emballage et modifiable dans la fiche.</p></div>`}
+function staleTargetedPrices(){return S.products.filter(p=>{let targeted=stockCount(p.id)===0||unitsOf(p.id).some(u=>['soon_finished','finished'].includes(u.status));
+ if(!targeted||isExcluded(p.id))return false;let bp=bestPrice(p);return !bp||(priceAgeDays(bp)??999)>30||bp.status==='verify'})
+ .map(p=>({p,bp:bestPrice(p)}))}
+function priceFreshnessSection(){let list=staleTargetedPrices();
+ return `<div class="card"><b>Fraîcheur des prix (ciblée)</b><p class="muted">${list.length?list.length+' prix à revérifier en priorité (hors stock ou bientôt terminé, plus de 30 jours ou à vérifier) :':'Aucun prix ciblé à revérifier : hors stock et bientôt terminés sont à jour (30 jours max).'}</p>
+ ${list.map(({p,bp})=>`<p><b>${esc(p.brand)} ${esc(p.name)}</b> ${bp?bestPriceHTML(p):'<span class="pill warn">prix à vérifier</span>'}</p>`).join('')}</div>`}
 function card(p,extra=''){let sc=scores(p),st=statusOf(p.id),ev=S.evaluations[p.id];
- return `<article class="card"><div class="row">${thumb(p)}<div class="grow" onclick="detail('${p.id}')"><div class="muted">${esc(p.brand)} · ${esc(p.category)} · ${esc(p.format||'')}</div><b>${esc(p.name)}</b><div><span class="pill ${st.includes('Hors')?'out':st==='Bientôt terminé'?'warn':''}">${st}</span><span class="pill">${stockCount(p.id)?`En stock (${stockCount(p.id)})`:'Nouveau · Hors stock'}</span>${provisionalBadge(p)}${isExcluded(p.id)?'<span class="pill excluded">Exclu</span>':''}</div>
+ return `<article class="card"><div class="row">${thumb(p)}<div class="grow" role="button" tabindex="0" aria-label="Voir la fiche ${esc(p.brand)} ${esc(p.name)}" onclick="detail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();detail('${p.id}')}"><div class="muted">${esc(p.brand)} · ${esc(p.category)} · ${esc(p.format||'')}</div><b>${esc(p.name)}</b><div><span class="pill ${st.includes('Hors')?'out':st==='Bientôt terminé'?'warn':''}">${st}</span>${paoBadgeForProduct(p)}<span class="pill">${stockCount(p.id)?`En stock (${stockCount(p.id)})`:'Nouveau · Hors stock'}</span>${provisionalBadge(p)}${isExcluded(p.id)?'<span class="pill excluded">Exclu</span>':''}</div>
  <div class="small muted">Mon expérience : ${experienceLabel(p.id)}</div></div>
- <button class="score" onclick="explain('${p.id}')" aria-label="Comprendre cette note"><b>${sc.pot}</b>Potentiel</button></div>${extra}</article>`}
+ <button class="score" onclick="explain('${p.id}')" aria-label="Comprendre la note de ${esc(p.brand)} ${esc(p.name)}, Potentiel ${sc.pot} sur 100"><b>${sc.pot}</b>Potentiel</button></div>${extra}</article>`}
 function nav(){let items=[['home','⌂','Accueil'],['products','🧴','Produits'],['routine','☀️','Routine'],['shop','🛍️','Achats'],['skin','🌿','Ma peau']];
- $('#nav').innerHTML=items.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')"><span>${x[1]}</span>${x[2]}</button>`).join('')}
+ $('#nav').innerHTML=items.map(x=>`<button class="${tab===x[0]?'on':''}" ${tab===x[0]?'aria-current="page"':''} aria-label="${x[2]}" onclick="go('${x[0]}')"><span aria-hidden="true">${x[1]}</span>${x[2]}</button>`).join('')}
 function go(t){tab=t;render();scrollTo(0,0)}
 function routineList(per){return [...(S.routine[per]||[])].sort((a,b)=>a.order-b.order).map(r=>prod(r.productId)).filter(Boolean)}
 
 function categories(){return[...new Set(S.products.map(p=>p.category).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'))}
 function hasMerchant(p,m){let v=p.prices&&p.prices[m];return m==='all'||!!(v&&v.price&&v.price!=='À vérifier')}
-function matchesQuery(p,q){return(p.brand+' '+p.name+' '+p.category).toLowerCase().includes(q.trim().toLowerCase())}
-function chip(kind,value,label,active){return `<button data-kind="${kind}" data-v="${esc(value)}" class="${active?'on':''}" onclick="setListFilter('${kind}',this.dataset.v)">${esc(label)}</button>`}
+function normTxt(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae')}
+const SEARCH_SYN={'azelaique':['azelaic','azeclair','apad'],'bha':['salicylique','salicylic'],'aha':['glycolique','glycolic'],'ceramide':['ceramides'],'ceramides':['ceramide'],'retinal':['retinoid','retinol'],'retinol':['retinoid','retinal'],'spf':['solaire','sunscreen','uv'],'solaire':['spf','sunscreen'],'centella':['cica','madagascar'],'hyaluronique':['hyaluronic','ha'],'panthenol':['b5'],'niacinamide':['vitamine b3'],'tranexamique':['tranexamic'],'peptide':['peptides'],'peptides':['peptide'],'sebum':['seboregulatrice','pores','microkystes'],'rougeur':['rougeurs','erythrose','apaisant'],'rougeurs':['rougeur','erythrose'],'tache':['taches','lentigo','pigment'],'taches':['tache','lentigo']};
+function editDist1(a,b){if(Math.abs(a.length-b.length)>1)return false;let i=0,j=0,d=0;
+ while(i<a.length&&j<b.length){if(a[i]===b[j]){i++;j++}else{if(++d>1)return false;if(a.length>b.length)i++;else if(b.length>a.length)j++;else{i++;j++}}}
+ return d+(a.length-i)+(b.length-j)<=1}
+function matchesQuery(p,q){let query=normTxt(q).trim();if(!query)return true;
+ let hay=normTxt([p.brand,p.name,p.category,p.role,p.format,(p.expectedActions||[]).join(' '),p.explanation?.whySelected||'',p.explanation?.highlight||''].join(' '));
+ let words=hay.split(/[^a-z0-9%+]+/).filter(Boolean);
+ return query.split(/\s+/).every(tok=>{let variants=[tok,...(SEARCH_SYN[tok]||[])];
+  return variants.some(v=>hay.includes(v))||(tok.length>=5&&words.some(w=>editDist1(tok,w)))})}
+function chip(kind,value,label,active){return `<button data-kind="${kind}" data-v="${esc(value)}" class="${active?'on':''}" aria-pressed="${!!active}" onclick="setListFilter('${kind}',this.dataset.v)">${esc(label)}</button>`}
 function filterControls(kind,cat,merchant){return `<div class="filterlabel">Catégorie</div><div class="filters">${chip(kind+'Cat','all','Toutes catégories',cat==='all')}${categories().map(c=>chip(kind+'Cat',c,c,cat===c)).join('')}</div>
  <div class="filterlabel">Site marchand</div><div class="filters">${chip(kind+'Merchant','all','Tous les sites',merchant==='all')}${FAV.map(m=>chip(kind+'Merchant',m,m,merchant===m)).join('')}</div>
  <p><button onclick="resetListFilters('${kind}')">Réinitialiser les filtres</button></p>`}
 function setListFilter(kind,value){
  if(kind==='prodState')filter=value; if(kind==='prodCat')catFilter=value; if(kind==='prodMerchant')merchantFilter=value;
  if(kind==='shopCat')shopCatFilter=value; if(kind==='shopMerchant')shopMerchantFilter=value;
- document.querySelectorAll(`button[data-kind="${kind}"]`).forEach(b=>b.classList.toggle('on',b.dataset.v===value));
+ document.querySelectorAll(`button[data-kind="${kind}"]`).forEach(b=>{b.classList.toggle('on',b.dataset.v===value);b.setAttribute('aria-pressed',b.dataset.v===value)});
  if(kind.startsWith('prod'))updateProductList();else updateShopList()}
 function resetListFilters(kind){
  if(kind==='prod'){filter='all';catFilter='all';merchantFilter='all';query='';let i=$('#productSearch');if(i)i.value='';
-  document.querySelectorAll('button[data-kind^="prod"]').forEach(b=>b.classList.toggle('on',b.dataset.v==='all'));updateProductList()}
+  document.querySelectorAll('button[data-kind^="prod"]').forEach(b=>{b.classList.toggle('on',b.dataset.v==='all');b.setAttribute('aria-pressed',b.dataset.v==='all')});updateProductList()}
  else{shopCatFilter='all';shopMerchantFilter='all';shopQuery='';let i=$('#shopSearch');if(i)i.value='';
-  document.querySelectorAll('button[data-kind^="shop"]').forEach(b=>b.classList.toggle('on',b.dataset.v==='all'));updateShopList()}}
+  document.querySelectorAll('button[data-kind^="shop"]').forEach(b=>{b.classList.toggle('on',b.dataset.v==='all');b.setAttribute('aria-pressed',b.dataset.v==='all')});updateShopList()}}
 function productListHTML(){let list=S.products.filter(p=>(filter==='all'||statusOf(p.id)===filter)&&(catFilter==='all'||p.category===catFilter)&&hasMerchant(p,merchantFilter)&&matchesQuery(p,query));
  return `<p class="count">${list.length} produit${list.length>1?'s':''} affiché${list.length>1?'s':''}</p>`+(list.map(p=>card(p)).join('')||'<p>Aucun produit ne correspond à ces filtres.</p>')}
 function updateProductList(){let el=$('#productList');if(el)el.innerHTML=productListHTML()}
 function shopListHTML(){let list=[...S.products].filter(p=>(shopCatFilter==='all'||p.category===shopCatFilter)&&hasMerchant(p,shopMerchantFilter)&&matchesQuery(p,shopQuery)).sort((a,b)=>scores(b).pot-scores(a).pot);
  return `<p class="count">${list.length} produit${list.length>1?'s':''} affiché${list.length>1?'s':''}</p>`+(list.map(p=>{
-  let entries=Object.entries(p.prices||{}).filter(([m,v])=>v.price&&v.price!=='À vérifier');
-  if(shopMerchantFilter!=='all')entries=entries.filter(([m])=>m===shopMerchantFilter);else entries=entries.slice(0,3);
-  let prices=entries.map(([m,v])=>`<span class="pill">${FAV.includes(m)?'':'Pépite hors favoris · '}${esc(m)} : ${esc(v.price)}</span>`).join('');
+  let entries=priceEntries(p);
+  if(shopMerchantFilter!=='all')entries=entries.filter(v=>v.merchant===shopMerchantFilter);else entries=entries.slice(0,3);
+  let prices=entries.map((v,i)=>`<span class="pill ${v.isFavorite?'fav':''}">${i===0&&shopMerchantFilter==='all'?'Moins cher · ':''}${v.isFavorite?'★ Favori · ':''}${esc(v.merchant)} : ${esc(v.price)}</span>${priceFreshBadge(v)}`).join('');
   let fallback=shopMerchantFilter!=='all'?`<span class="muted small">${esc(shopMerchantFilter)} : prix à vérifier</span>`:'<span class="muted small">Prix à vérifier</span>';
   return card(p,`<div>${prices||fallback}</div>`)}).join('')||'<p>Aucun produit ne correspond à ces filtres.</p>')}
 function updateShopList(){let el=$('#shopList');if(el)el.innerHTML=shopListHTML()}
@@ -108,15 +157,15 @@ function analysisSection(){let reqs=S.analysisRequests||[];
  <p><button class="primary" style="width:100%" onclick="analysisForm()">Faire analyser un produit</button></p>
  ${reqs.length?`<h3>Demandes en attente (${reqs.length})</h3>${reqs.map(r=>`<div class="request"><b>${esc(r.brand)} ${esc(r.name)}</b><div><span class="pill warn">${esc(r.status||'En attente d’analyse de Tommy')}</span></div>
  ${r.url?`<div class="small"><a href="${esc(r.url)}" target="_blank" rel="noopener">Voir le lien du produit</a></div>`:''}${r.note?`<div class="muted small">${esc(r.note)}</div>`:''}
- <button onclick="deleteAnalysisRequest('${r.id}')">Retirer cette demande</button></div>`).join('')}
- <p class="muted small">Pense à exporter ta sauvegarde depuis Réglages et à la transmettre à Tommy pour qu’il récupère tes demandes.</p>`:'<p class="muted small">Aucune demande en attente.</p>'}</div>`}
+ <div class="row" style="flex-wrap:wrap"><button class="primary" onclick="shareAnalysisRequest('${r.id}')">Partager cette demande à Tommy</button><button onclick="copyAnalysisRequest('${r.id}')">Copier cette demande</button><button onclick="deleteAnalysisRequest('${r.id}')">Retirer</button></div></div>`).join('')}
+ <p class="muted small">Partage ou copie seulement la demande choisie : plus besoin d’exporter ta sauvegarde. Rien n’est envoyé sans ton geste.</p>`:'<p class="muted small">Aucune demande en attente.</p>'}</div>`}
 function analysisForm(){sheet(`<h2>Faire analyser un produit</h2>
  <p class="muted">Tommy vérifiera la formule, la compatibilité avec ta peau et ta routine, puis ajoutera le produit au catalogue mensuel ou à ta demande. L’appli ne fabrique pas de note toute seule.</p>
  <label>Marque</label><input id="analysisBrand" placeholder="Ex. Anua" autocomplete="off">
  <label>Nom du produit</label><input id="analysisName" placeholder="Nom exact du produit" autocomplete="off">
  <label>Lien du produit (optionnel)</label><input id="analysisUrl" type="url" placeholder="https://…" autocomplete="off">
  <label>Ta note pour Tommy (optionnel)</label><textarea id="analysisNote" rows="3" placeholder="Pourquoi ce produit t’intéresse ?"></textarea>
- <p><button class="primary" style="width:100%" onclick="saveAnalysisRequest()">Envoyer la demande à Tommy</button></p>`)}
+ <p><button class="primary" style="width:100%" onclick="saveAnalysisRequest()">Enregistrer la demande</button></p>`)}
 function saveAnalysisRequest(){let brand=$('#analysisBrand').value.trim(),name=$('#analysisName').value.trim(),url=$('#analysisUrl').value.trim(),note=$('#analysisNote').value.trim();
  if(!brand||!name)return toast('Indique la marque et le nom du produit.');
  if(url&&!/^https?:\/\//i.test(url))return toast('Le lien doit commencer par https://');
@@ -125,8 +174,17 @@ function saveAnalysisRequest(){let brand=$('#analysisBrand').value.trim(),name=$
  S.analysisRequests=S.analysisRequests||[];
  if(S.analysisRequests.some(r=>(r.brand+' '+r.name).toLowerCase()===(brand+' '+name).toLowerCase()))return toast('Cette demande est déjà en attente.');
  S.analysisRequests.unshift({id:'analysis-'+Date.now(),brand,name,url,note,status:'En attente d’analyse de Tommy',createdAt:new Date().toISOString()});
- save();closeSheet();render();toast('Demande enregistrée. Tommy l’analysera pour toi.')}
+ save();closeSheet();render();toast('Demande enregistrée. Touche Partager ou Copier pour la transmettre à Tommy.')}
 function deleteAnalysisRequest(id){S.analysisRequests=(S.analysisRequests||[]).filter(r=>r.id!==id);save();render();toast('Demande retirée.')}
+function analysisRequestText(r){return ['MySkinK — demande d’analyse pour Tommy','',`Produit : ${r.brand} ${r.name}`,r.url?`Lien : ${r.url}`:null,r.note?`Ma note : ${r.note}`:null,`Demande du ${new Date(r.createdAt||Date.now()).toLocaleDateString('fr-FR')}`,'','Analyse-le pour ma peau et ma routine, s’il te plaît.'].filter(Boolean).join('\n')}
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){
+ let ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+ let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();return ok}}
+async function copyAnalysisRequest(id){let r=(S.analysisRequests||[]).find(x=>x.id===id);if(!r)return;
+ toast(await copyText(analysisRequestText(r))?'Demande copiée : colle-la à Tommy.':'Copie impossible ici, utilise Partager.')}
+async function shareAnalysisRequest(id){let r=(S.analysisRequests||[]).find(x=>x.id===id);if(!r)return;let text=analysisRequestText(r);
+ if(navigator.share){try{await navigator.share({title:'MySkinK — demande d’analyse',text});return}catch(e){if(e.name==='AbortError')return}}
+ toast(await copyText(text)?'Partage indisponible : demande copiée, colle-la à Tommy.':'Partage et copie impossibles ici.')}
 
 
 const DAYS=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'],DAYSFULL=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
@@ -135,7 +193,7 @@ function purchaseProposalsSection(){let list=S.products.filter(p=>stockCount(p.i
  if(!list.length)return `<div class="card"><h2 style="margin-top:0">Mes propositions d’achat pour toi</h2><p>MySkinK n'a rien de mieux à te proposer</p></div>`;
  return `<h2>Mes propositions d’achat pour toi</h2><p class="muted">Hors de ta réserve, analysées pour ta peau. Touche la note pour comprendre le choix.</p>`+list.map(p=>{let bp=bestPrice(p);
   return card(p,`<p class="small" style="line-height:1.55">${esc(shortReason(p))}</p>
-  <p>${bp?`<span class="pill">${FAV.includes(bp.merchant)?'':'Pépite hors favoris · '}${esc(bp.merchant)} : ${esc(bp.price)}${bp.per100?' · '+esc(bp.per100):''}</span>`:'<span class="muted small">Prix à vérifier chez tes marchands favoris</span>'}</p>
+  <p>${bestPriceHTML(p)}</p>
   <p><button onclick="explain('${p.id}')">Comprendre cette note</button> <button onclick="detail('${p.id}')">Voir la fiche</button></p>`)}).join('')}
 function freqLabel(days){if(!days||!days.length)return 'Aucun jour';if(days.length===7)return 'Tous les jours';return days.length+'x / semaine · '+days.map(d=>DAYS[d-1]).join(', ')}
 const DAYS1=['L','M','M','J','V','S','D'];
@@ -146,7 +204,7 @@ function unitById(id){return S.units.find(u=>u.id===id)}
 function soonBadge(r,short){let u=unitById(r.unitId);return u&&u.status==='soon_finished'?`<span class="pill warn">${short?'Bientôt':'Bientôt terminé'}</span>`:''}
 function setRoutineView(v){routineView=v;if(v==='editor')ensureDraft();render()}
 function dayViewHTML(){let today=((new Date().getDay()+6)%7)+1;
- let block=per=>routineEntries(per).filter(r=>!r.hiddenInDayWeek&&(r.days||[]).includes(today)).map(r=>{let p=prod(r.productId);return p?`<article class="card routinerow" onclick="detail('${p.id}')"><div class="row">${thumb(p)}<div class="grow"><div class="muted">Étape ${r.order} · ${esc(p.category)}</div><b>${esc(p.brand)} ${esc(p.name)}</b><div>${soonBadge(r,false)}</div></div><span aria-hidden="true">›</span></div></article>`:''}).join('')||'<div class="card"><p class="muted">Rien de prévu.</p></div>';
+ let block=per=>routineEntries(per).filter(r=>!r.hiddenInDayWeek&&(r.days||[]).includes(today)).map(r=>{let p=prod(r.productId);return p?`<article class="card routinerow" role="button" tabindex="0" aria-label="Voir la fiche ${esc(p.brand)} ${esc(p.name)}" onclick="detail('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();detail('${p.id}')}"><div class="row">${thumb(p)}<div class="grow"><div class="muted">Étape ${r.order} · ${esc(p.category)}</div><b>${esc(p.brand)} ${esc(p.name)}</b><div>${soonBadge(r,false)}</div></div><span aria-hidden="true">›</span></div></article>`:''}).join('')||'<div class="card"><p class="muted">Rien de prévu.</p></div>';
  return `<p class="muted">${DAYSFULL[today-1]} · les nettoyants habituels sont masqués ici, ils restent dans l’Éditeur.</p><h3>☀ Matin</h3>${block('morning')}<h3>☾ Soir</h3>${block('evening')}`}
 function weekViewHTML(){let today=((new Date().getDay()+6)%7)+1;
  let source=weekEditing&&S.routineDraft?S.routineDraft:S.routine;
@@ -213,26 +271,27 @@ function migrateRoutineState(){S.settings=S.settings||{};if(!S.settings.routineV
 function render(){nav();let el=$('#app');
  if(tab==='home'){let open=S.units.filter(u=>u.status==='open').length,res=S.units.filter(u=>u.status==='unopened').length;
   el.innerHTML=`<img class="logo" src="logo.jpg" alt="Logo MySkink">
+  ${paoAlertsSection()}
   ${replacementsSection()}
   ${purchaseProposalsSection()}
   ${analysisSection()}
   <div class="grid"><div class="card"><div class="big">${open}</div>dans la routine</div><div class="card"><div class="big">${res}</div>en réserve</div></div>
   ${backupDue()?`<div class="card"><b>💾 Pense à ta sauvegarde</b><p class="muted">Exporte tes données depuis Réglages pour les garder en sécurité.</p></div>`:''}`}
  if(tab==='products'){let cats=['all','Dans la routine','En réserve','Bientôt terminé','Terminé','Nouveau · Hors stock'];
-  el.innerHTML=`<h2>Produits (${S.products.length})</h2><input id="productSearch" placeholder="Rechercher un produit…" value="${esc(query)}" autocomplete="off" oninput="query=this.value;updateProductList()">
+  el.innerHTML=`<h2>Produits (${S.products.length})</h2><input id="productSearch" type="search" aria-label="Rechercher un produit ou un ingrédient" placeholder="Produit, ingrédient… ex. azélaïque, BHA, céramides" value="${esc(query)}" autocomplete="off" oninput="query=this.value;updateProductList()">
   <div class="filterlabel">État</div><div class="filters">${cats.map(c=>chip('prodState',c,c==='all'?'Tous':c,filter===c)).join('')}</div>
   ${filterControls('prod',catFilter,merchantFilter)}<div id="productList">${productListHTML()}</div>`}
  if(tab==='routine'){let warns=routineView==='editor'?[]:routineWarnings();
   el.innerHTML=`<h2>Routine <span class="pill">v${S.settings.routineVersion||3}</span></h2>
   <div class="segmented" role="tablist" aria-label="Modes de routine">
-   <button class="${routineView==='day'?'on':''}" onclick="setRoutineView('day')">Jour</button>
-   <button class="${routineView==='week'?'on':''}" onclick="setRoutineView('week')">Semaine</button>
-   <button class="${routineView==='editor'?'on':''}" onclick="setRoutineView('editor')">Éditeur</button></div>
+   <button class="${routineView==='day'?'on':''}" aria-pressed="${routineView==='day'}" onclick="setRoutineView('day')">Jour</button>
+   <button class="${routineView==='week'?'on':''}" aria-pressed="${routineView==='week'}" onclick="setRoutineView('week')">Semaine</button>
+   <button class="${routineView==='editor'?'on':''}" aria-pressed="${routineView==='editor'}" onclick="setRoutineView('editor')">Éditeur</button></div>
   ${warns.length?`<div class="card" style="border-color:#D9A441"><b>⚠️ Attention synergies</b><ul>${warns.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
   ${routineView==='day'?dayViewHTML():routineView==='week'?weekViewHTML()+`<div class="card"><b>Synergies</b><p class="muted">Rétinoïde et acides forts : pas le même soir. Le peeling AHA/BHA reste à distance du rétinal.</p></div>`:editorHTML()}`}
  if(tab==='shop'){
-  el.innerHTML=`<h2>Achats</h2>${analysisSection()}<p class="muted">Marchands favoris : ${FAV.join(' · ')}</p>
-  <input id="shopSearch" placeholder="Rechercher dans les achats…" value="${esc(shopQuery)}" autocomplete="off" oninput="shopQuery=this.value;updateShopList()">
+  el.innerHTML=`<h2>Achats</h2>${priceFreshnessSection()}${analysisSection()}<p class="muted">Marchands favoris : ${FAV.join(' · ')}</p>
+  <input id="shopSearch" type="search" aria-label="Rechercher dans les achats" placeholder="Produit, ingrédient… ex. azélaïque, BHA, céramides" value="${esc(shopQuery)}" autocomplete="off" oninput="shopQuery=this.value;updateShopList()">
   ${filterControls('shop',shopCatFilter,shopMerchantFilter)}<div id="shopList">${shopListHTML()}</div>`}
  if(tab==='skin'){let pr=S.profile;
   el.innerHTML=`<h2>Ma peau</h2><div class="card"><b>${esc(pr.skinType)}</b><p class="muted">${esc(pr.phototype||'')}</p>
@@ -247,7 +306,7 @@ function render(){nav();let el=$('#app');
 function addFav(){let v=$('#favName').value.trim();if(!v)return;S.profile.favoriteActives.push({name:v,source:'user'});save();render();toast('Composant ajouté, notes recalculées.')}
 function delFav(i){S.profile.favoriteActives.splice(i,1);save();render()}
 function saveSkin(){S.profile.skinType=$('#skinType').value;S.profile.concerns=$('#concerns').value.split('\n').map(x=>x.trim()).filter(Boolean);S.profile.validated=true;save();render();toast('Profil validé, affinité recalculée.')}
-function sheet(html){$('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeSheet()"><div class="sheet">${html}<p><button class="grow" onclick="closeSheet()">Fermer</button></p></div></div>`}
+function sheet(html){$('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeSheet()"><div class="sheet" role="dialog" aria-modal="true" aria-label="Détail">${html}<p><button class="grow" onclick="closeSheet()">Fermer</button></p></div></div>`}
 function closeSheet(){$('#modal').innerHTML=''}
 function explain(id){let p=prod(id),sc=scores(p),ex=p.explanation||{};
  let strengths=(p.expectedActions||[]),reserves=[...(ex.reserves||[])];
@@ -273,10 +332,14 @@ function detail(id){let p=prod(id),u=unitsOf(id),ev=S.evaluations[id];
  <label>Texture</label><select id="expTexture"><option value="">Choisir…</option>${expOptionsHTML('texture',ev?.texture)}</select>
  <p class="muted small">Si la tolérance est mauvaise, le produit sera automatiquement exclu des propositions et remplacements.</p>
  <p><button class="primary" onclick="saveExp('${id}')">Enregistrer mon expérience</button></p>
- <h3>Mes exemplaires (${u.length})</h3>${u.map(x=>`<div class="card"><b>${statusLabel(x.status)}</b> <span class="muted">${esc(x.shop||'')}</span>
+ <h3>Mes exemplaires (${u.length})</h3>${u.map(x=>{let pi=paoInfo(x,p);return `<div class="card"><b>${statusLabel(x.status)}</b> <span class="muted">${esc(x.shop||'')}</span>
+ ${pi?`<div><span class="pill ${pi.level==='expired'?'stale':pi.level==='ok'?'fresh':'warn'}">⏳ ${esc(pi.label)}</span>${isSensitivePao(p)?'<span class="pill fav">SPF/rétinoïde</span>':''}</div>`:''}
+ <label for="opened-${x.id}">Date d’ouverture</label><input id="opened-${x.id}" type="date" value="${esc(x.openedOn||'')}">
+ <label for="pao-${x.id}">PAO après ouverture (mois, indicatif à confirmer sur l’emballage)</label><input id="pao-${x.id}" type="number" min="1" max="36" inputmode="numeric" value="${paoMonthsOf(p,x)}">
+ <p><button onclick="saveUnitPao('${x.id}')">Enregistrer ouverture / PAO</button></p>
  <div class="row" style="flex-wrap:wrap">${x.status==='unopened'?`<button onclick="setUnit('${x.id}','open')">Mettre dans la routine</button>`:''}
  ${x.status==='open'?`<button onclick="setUnit('${x.id}','soon_finished')">Bientôt terminé</button><button class="primary" onclick="finishFlow('${x.id}')">Marquer terminé</button>`:''}
- ${x.status==='soon_finished'?`<button class="primary" onclick="finishFlow('${x.id}')">Marquer terminé</button>`:''}</div></div>`).join('')||'<p class="muted">Aucun exemplaire en stock.</p>'}
+ ${x.status==='soon_finished'?`<button class="primary" onclick="finishFlow('${x.id}')">Marquer terminé</button>`:''}</div></div>`}).join('')||'<p class="muted">Aucun exemplaire en stock.</p>'}
  <p><button onclick="prepareLater('${id}')">Préparer pour plus tard</button> <button onclick="addUnit('${id}')">Ajouter un exemplaire en réserve</button></p>`)}
 function statusLabel(s){return{open:'Dans la routine',unopened:'En réserve',soon_finished:'Bientôt terminé',finished:'Terminé'}[s]||s}
 const EXP_OPTIONS={
@@ -302,7 +365,7 @@ function compare(id,otherId){let p=prod(id),cands=compareCandidates(p);
  if(!cands.length)return toast('Aucun produit de même catégorie ou de même rôle à comparer.');
  let q=prod(otherId)||cands[0],a=scores(p),b=scores(q),diff=Math.abs(a.pot-b.pot);
  let row=(label,va,vb)=>`<tr><th>${label}</th><td>${va}</td><td>${vb}</td></tr>`;
- let priceCell=(x,m)=>{let v=x.prices?.[m];return v&&v.price&&v.price!=='À vérifier'?esc(v.price)+(v.per100?`<br><span class="muted small">${esc(v.per100)}</span>`:''):'À vérifier'};
+ let priceCell=(x,m)=>{let v=x.prices?.[m];return v&&parsePrice(v.price)!==null?esc(v.price)+(v.per100?`<br><span class="muted small">${esc(v.per100)}</span>`:'')+`<br>${priceFreshBadge(v)}`:'À vérifier'};
  sheet(`<h2>Comparateur</h2>
  <label>Comparer ${esc(p.brand)} ${esc(p.name)} avec</label>
  <select onchange="compare('${p.id}',this.value)">${cands.map(x=>`<option value="${x.id}" ${x.id===q.id?'selected':''}>${esc(x.brand)} ${esc(x.name)} · ${esc(x.category)}${x.role===p.role?' · même rôle':''} · Potentiel ${scores(x).pot}</option>`).join('')}</select>
@@ -316,11 +379,17 @@ function compare(id,otherId){let p=prod(id),cands=compareCandidates(p);
  ${row('État / stock',`${esc(statusOf(p.id))}<br>${stockCount(p.id)?'En stock ('+stockCount(p.id)+')':'Nouveau · Hors stock'}`,`${esc(statusOf(q.id))}<br>${stockCount(q.id)?'En stock ('+stockCount(q.id)+')':'Nouveau · Hors stock'}`)}
  ${row('Mon expérience',esc(experienceLabel(p.id)),esc(experienceLabel(q.id)))}
  ${row('Pourquoi sélectionné',esc(shortReason(p)),esc(shortReason(q)))}
- ${FAV.map(m=>row('Prix '+m,priceCell(p,m),priceCell(q,m))).join('')}
+ ${row('Meilleur prix réel',bestPriceHTML(p),bestPriceHTML(q))}
+ ${FAV.map(m=>row('Prix ★ '+m,priceCell(p,m),priceCell(q,m))).join('')}
  </table></div>
  <p><button onclick="explain('${p.id}')">Comprendre la note A</button> <button onclick="explain('${q.id}')">Comprendre la note B</button></p>`)}
 function addUnit(id){S.units.push({id:'u-'+Date.now(),productId:id,status:'unopened',openedOn:null,shop:''});save();render();detail(id);toast('Exemplaire ajouté en réserve.')}
-function setUnit(uid,st){let u=S.units.find(x=>x.id===uid);u.status=st;if(st==='open')u.openedOn=new Date().toISOString().slice(0,10);save();render();detail(u.productId)}
+function setUnit(uid,st){let u=S.units.find(x=>x.id===uid);u.status=st;if(st==='open'&&!u.openedOn)u.openedOn=new Date().toISOString().slice(0,10);save();render();detail(u.productId)}
+function saveUnitPao(uid){let u=S.units.find(x=>x.id===uid);if(!u)return;
+ let d=$('#opened-'+uid).value,m=parseInt($('#pao-'+uid).value,10);
+ if(d&&isNaN(new Date(d)))return toast('Date d’ouverture illisible.');
+ if(!(m>=1&&m<=36))return toast('PAO : indique un nombre de mois entre 1 et 36.');
+ u.openedOn=d||null;u.paoMonths=m;save();render();detail(u.productId);toast('Ouverture / PAO enregistré.')}
 
 function routineProducts(){let ids=new Set();for(let per of['morning','evening'])for(let r of S.routine[per]||[])ids.add(r.productId);return[...ids].map(prod).filter(Boolean)}
 function synergyRole(x){return x.synergyTags?.role||x.role||''}
@@ -353,11 +422,9 @@ function whyCandidate(c,p){let bits=[];
  return bits.join(', ')+'.'}
 function candidateCard(c,p,finishUid){let pre=S.replacementLinks[p.id]===c.x.id;let act=finishUid&&c.inStock?`finishWith('${finishUid}','${c.x.id}')`:`chooseReplacement('${p.id}','${c.x.id}')`;let label=finishUid&&c.inStock?'Terminer et mettre ce remplaçant en place':(unitsOf(p.id).some(u=>u.status==='finished')&&c.inStock?'Mettre en place dans ma routine':'Préparer ce remplacement');
  let bp=c.inStock?null:bestPrice(c.x);
- return card(c.x,`<p class="small" style="line-height:1.5"><b>Pourquoi celui-ci :</b> ${esc(whyCandidate(c,p))}</p>${bp?`<p><span class="pill">${FAV.includes(bp.merchant)?'':'Pépite hors favoris · '}${esc(bp.merchant)} : ${esc(bp.price)}${bp.per100?' · '+esc(bp.per100):''}</span></p>`:''}
+ return card(c.x,`<p class="small" style="line-height:1.5"><b>Pourquoi celui-ci :</b> ${esc(whyCandidate(c,p))}</p>${bp?`<p>${bestPriceHTML(c.x)}</p>`:''}
  <p>${pre?'<span class="pill">✓ Remplaçant présélectionné</span>':''}<button class="primary" onclick="${act}">${label}</button></p>`)}
 
-function bestPrice(x){let e=Object.entries(x.prices||{}).filter(([m,v])=>v.price&&v.price!=='À vérifier');
- e.sort((a,b)=>(FAV.includes(b[0])?1:0)-(FAV.includes(a[0])?1:0));return e[0]?{merchant:e[0][0],price:e[0][1].price,per100:e[0][1].per100}:null}
 function splitCandidates(p){let c=replacementCandidates(p);
  let stock=c.filter(x=>x.inStock).slice(0,2);
  let onlineAll=c.filter(x=>!x.inStock);
@@ -411,6 +478,7 @@ function backupDue(){let d=S.settings.lastBackupAt;return!d||(Date.now()-new Dat
 function settings(){let prev=null;try{prev=JSON.parse(localStorage.getItem(KEY_PREV))}catch(e){}
  sheet(`<h2>Réglages</h2>
  <div class="card"><b>État</b><p class="muted">${APP_VERSION} · ${S.products.length} produits · ${S.units.length} exemplaires · routine ${S.routine.morning.length}/${S.routine.evening.length}</p>
+ <p class="muted">Alertes PAO : ${paoAlerts().length} · prix ciblés à revérifier : ${staleTargetedPrices().length}</p>
  <p class="muted">Sauvegarde locale : ${lastSaveError?'⚠️ '+esc(lastSaveError):'✅ OK'} · copie précédente : ${prev?prev.products.length+' produits / '+prev.units.length+' exemplaires':'aucune pour le moment'}</p>
  <p class="muted">Dernière exportation : ${S.settings.lastBackupAt?new Date(S.settings.lastBackupAt).toLocaleDateString('fr-FR'):'jamais'}${backupDue()?' · rappel : pense à exporter':''}</p></div>
  <div class="card"><b>Sauvegarde</b><p class="muted">Données 100 % locales sur ton téléphone. Aucun compte, aucun secret.</p>
